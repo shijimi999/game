@@ -329,15 +329,16 @@
           <div id="skillHud">XP 0　スキルポイント 0</div>
         </div>
         <div class="hud" id="hudBottomR">
-          <div id="weaponName">アサルトライフル</div>
+          <div id="weaponName">アサルトライフル「エル・ティグレ」</div>
           <div id="weaponSub">弾薬 90 / 90</div>
           <div class="chargeWrap" id="chargeWrap"><div id="chargeBar"></div></div>
           <div><span id="throwHud">投擲：<span class="thName">石ころ</span> ∞ <span class="thKey">V／十字キー下で選択 ・ G／RBで投げる</span></span></div>
+          <div id="supremoHud" style="font-size:12px;opacity:.92;">スプレーモ「エル・プルソ」：使用可能</div>
         </div>
         <div class="hud" id="hudMsg"></div>
         <div class="hud" id="hudPrompt"><span class="key" id="promptKey">F</span><span id="promptText"></span><div id="holdWrap"><div id="holdBar"></div></div></div>
         <div class="hud" id="hudPad">コントローラー未接続（キーボード／マウスでも遊べます）</div>
-        <div id="objectiveMarker" aria-hidden="true"><div class="objDiamond"></div><div class="objLabel"><span class="objArrow" id="objArrowL"></span><span id="objName">要塞</span><span class="objDist" id="objDist">0m</span><span class="objArrow" id="objArrowR"></span></div></div>
+        <div id="objectiveMarker" aria-hidden="true"><div class="objDiamond"></div><div class="objLabel"><span class="objArrow" id="objArrowL"></span><span id="objName">ラ・フォルタレサ</span><span class="objDist" id="objDist">0m</span><span class="objArrow" id="objArrowR"></span></div></div>
 
         <div id="touchUI">
           <button id="tFwd" aria-label="前進">▲</button>
@@ -350,6 +351,7 @@
           <button id="tWep" aria-label="武器切替">替</button>
           <button id="tCam" aria-label="カメラ切替" style="right:96px;bottom:86px;width:58px;height:58px;font-size:12px;">カメラ</button>
           <button id="tThrow" aria-label="投げる" style="right:174px;bottom:86px;width:58px;height:58px;font-size:15px;">投</button>
+          <button id="tSupremo" aria-label="スプレーモ（EMP）を発動" style="right:252px;bottom:86px;width:58px;height:58px;font-size:12px;">EMP</button>
           <button id="tSel" aria-label="投擲物を切り替える" style="right:174px;bottom:18px;width:58px;height:58px;font-size:12px;">投擲替</button>
         </div>
 
@@ -379,23 +381,25 @@
               <tr><td>ダッシュ</td><td>L3（左スティック押し込み）／ <kbd>Shift</kbd> ― 押すとダッシュ状態になり、スティック（移動キー）を倒している間は通常の1.5倍の速さで走る。もう一度押すか、スティック（移動キー）を戻すと解除。スタミナ制限はない</td></tr>
               <tr><td>振り向き</td><td>右スティック ／ <kbd>←</kbd><kbd>→</kbd>（なめらかに回転・既定。ポーズ画面でスナップ等にも変更可）</td></tr>
               <tr><td>狙う（微調整）</td><td>LT 長押し ／ 右クリック長押し ― ゆっくり回れる</td></tr>
-              <tr><td>撃つ</td><td>RT ／ 左クリック（弓は長押しで溜めて離す。スナイパーは構え中のズームで遠くを狙える）</td></tr>
-              <tr><td>カメラ（マーキング）</td><td>十字キー上 ／ <kbd>C</kbd> ― 出し入れ（トグル）。構えたまま照準を合わせ続けると約0.6秒で自動マーク。マークは壁越し・ミニマップでも見える</td></tr>
+              <tr><td>撃つ</td><td>RT ／ 左クリック（スナイパーは構え中のズームで遠くを狙える）</td></tr>
+              <tr><td>カメラ（マーキング）</td><td>十字キー上（短押し）／ <kbd>C</kbd> ― 出し入れ（トグル）。構えたまま照準を合わせ続けると約0.6秒で自動マーク。マークは壁越し・ミニマップでも見える</td></tr>
+              <tr><td>スプレーモ（特殊装備）</td><td>RB＋LB同時押し ／ <kbd>Space</kbd> ／ タッチのEMPボタン ― 常時携帯のEMP波動型スプレーモ「エル・プルソ」を発動。周囲の敵を転倒させ（ダメージなし）、範囲内の警報を20秒無効化する。再使用まで60秒（スキル「急速チャージ」で45秒）。残り時間は画面右下に出る。なおRB単独は従来どおり「投げる」で、LBとほぼ同時に押したときだけスプレーモになる</td></tr>
               <tr><td>カメラ中：ズーム</td><td>RT：ズームイン ／ LT：ズームアウト（1回押し＝1段階、瞬間切替）／ <kbd>E</kbd> イン ・ <kbd>Q</kbd> アウト ・ マウスホイール ― 段階が上がるほど遠くまでマークできる。カメラを下ろすと初期段階に戻る</td></tr>
-              <tr><td>武器切替</td><td>十字キー右で順送り（左で逆順）／ <kbd>1</kbd>〜<kbd>5</kbd> 直接選択 ― 未入手の武器はスキップされる（Yは注射専用です。武器切替にはなりません）</td></tr>
-              <tr><td>ピストル（初期所持）</td><td>威力は低めだが連射が速く、音が小さめで敵に気づかれにくい。弾は専用枠</td></tr>
-              <tr><td>ショットガン（要塞解放で入手）</td><td>近距離で6ペレットが拡散し大ダメージ、遠距離では弱い。音は大きい。弾はシェル枠</td></tr>
-              <tr><td>スナイパー（エリア2の最初の鐘の塔で入手）</td><td>超長射程・一発大ダメージ（重装にも有効）、連射は遅い。構え中（LT／右クリック）は <kbd>E</kbd>／<kbd>Q</kbd>・ホイール・十字キー左右でステップ式ズーム（4段階・瞬間切替）</td></tr>
+              <tr><td>武器切替</td><td>十字キー右で順送り（左で逆順）／ <kbd>1</kbd>〜<kbd>5</kbd> 直接選択 ― 未入手の武器はスキップされる。切り替えの輪の端には「素手」（武器をしまう）も1段入っていて、回していくと左右どちらからでもたどり着ける（数字キーの直接選択は武器のみ）。素手の間は撃てないが、敵の発見メーターが溜まりにくくなる</td></tr>
+              <tr><td>ピストル「エル・ススーロ」（初期所持）</td><td>威力は低めだが連射が速く、消音仕様で発砲しても敵に気づかれない。弾は専用枠</td></tr>
+              <tr><td>ショットガン「ラ・エスコバ」（ラ・フォルタレサ解放で入手）</td><td>近距離で6ペレットが拡散し大ダメージ、遠距離では弱い。音は大きい。弾はシェル枠</td></tr>
+              <tr><td>スナイパーライフル「エル・センテラ」（エリア2の最初の対空砲サイトで入手）</td><td>超長射程・一発大ダメージ（重装にも有効）、連射は遅い。構え中（LT／右クリック）は <kbd>E</kbd>／<kbd>Q</kbd>・ホイール・十字キー左右でステップ式ズーム（4段階・瞬間切替）</td></tr>
+              <tr><td>素手（武器をしまう）</td><td>武器切替の輪の端にある「なにも持っていない」状態。画面の武器が消えて撃てなくなる代わりに、武器を持っていない分怪しまれにくく、敵の発見メーターの溜まりが半分になる（姿を見られ続ければ最終的には気づかれる）。テイクダウン・スプレーモは素手のままでも使える</td></tr>
               <tr><td>テイクダウン</td><td>R3（右スティック押し込み）／ <kbd>F</kbd> ― 敵の背後・側面に近づくと案内が表示される（ファークライ4と同じ割り当て）。「？」で気づかれかけている途中でも決められるが、完全に発見された敵（戦闘中）にはできない。野生の野犬は状態・向きを問わず、テイクダウン距離に入れば同じ操作で倒せる</td></tr>
-              <tr><td>調べる</td><td>X ／ <kbd>F</kbd> ― 薬草採取・USBメモリの回収・警報装置の無効化・補給など。テイクダウンとはボタンが別なので誤爆しない</td></tr>
-              <tr><td>回復（包帯を使う）</td><td>A ／ <kbd>H</kbd>（体力＋45）</td></tr>
+              <tr><td>調べる</td><td>X ／ <kbd>F</kbd> ― USBメモリの回収・警報装置の無効化・補給など。テイクダウンとはボタンが別なので誤爆しない</td></tr>
+              <tr><td>回復（包帯を使う）</td><td>Y ／ <kbd>H</kbd>（体力＋45）</td></tr>
               <tr><td>しゃがむ</td><td>B ／ <kbd>Ctrl</kbd>（遅くなるが見つかりにくい）</td></tr>
               <tr><td>隠れる（草むら）</td><td>熱帯の茂み（草むら）の中に入ってしゃがむと、敵からほぼ見つからなくなる（至近距離は除く）。立ったままだと効果は弱い。隠れている間は画面左下に「隠れている」と出る</td></tr>
               <tr><td>遮蔽物</td><td>砂岩の岩・砂のこぶ・ヤシの木の幹は敵の視線を遮る。陰に回れば視線が切れて発見メーターが下がる。岩と砂のこぶは通り抜けできない</td></tr>
-              <tr><td>ポーズ・設定</td><td>Back（View）／ <kbd>Tab</kbd>（装備クラフト・難易度・回転方式・環境音はここ。注射作成はクラフトパネル（Start／<kbd>Esc</kbd>）で行う。スキル割り振りはポーズ画面の「スキルを割り振る」から開く専用画面で行う。パッドは十字キー／スティックで選択、Aで決定）</td></tr>
+              <tr><td>ポーズ・設定</td><td>Back（View）／ <kbd>Tab</kbd>（難易度・回転方式・環境音はここ。装備クラフトはポーズ画面の「クラフト」ボタンか、プレイ中のStart／<kbd>Esc</kbd>で開くクラフト画面で行う。スキル割り振りはポーズ画面の「スキルを割り振る」から開く専用画面で行う。パッドは十字キー／スティックで選択、Aで決定）</td></tr>
               <tr><td>フルスクリーン</td><td>画面右上の <b>⛶</b> ボタン ／ <kbd>Alt</kbd>＋<kbd>Enter</kbd>（解除は <kbd>Esc</kbd>）。16:9のまま黒帯つきで広がる</td></tr>
-              <tr><td>進行方向マーカー</td><td>クリアに向けた目標（まずエリア1の<b>要塞</b>、解放後は<b>放送本部</b>）の方向・名前・距離を、ダイヤ型のマーカーで画面とミニマップに表示する。目標が画面外のときは画面端に寄せて方向を示す。エンディング到達後は消える。マーカーは常時表示で、ON／OFFの切り替えはない。<b>目標が石壁や柵の囲いの中にあるときは、囲いの外にいる間マーカーが一番近い入口を指す</b>（名前は「要塞 入口」のようになる）。入口をくぐって中に入ると、元の目標に戻る。入口の場所には金色の玉を載せた門柱と明かりが立っていて、ミニマップと大きいマップにも門の印＋「入口」が出る</td></tr>
-              <tr><td>大きいマップ・目的地</td><td>ポーズ画面の「大きいマップ（島全体）」から開く（キーボードは <kbd>M</kbd> でも開ける）。開いている間はゲームが止まり、閉じるとポーズ画面に戻る。島全体に自分の位置と向き、拠点（未解放／解放済み）、鐘の塔（稼働中／停止済み）、要塞、放送本部のマークと地名が出る。マークを選ぶと<b>目的地</b>に設定でき、進行方向マーカーが本筋の目標ではなくその目的地を指すようになる。目的地に着くと自動で解除され本筋に戻り、本筋の目標のマークを選んでも手動で戻せる。目的地はセーブに保存される。発生中の事件（カルマイベント）も紫の印で出て目的地にでき、事件が終わると目的地は自動で解除される。拠点・要塞・放送本部の<b>入口</b>も門の印＋「入口」のラベルで常時表示され、目的地が囲いの中にあるときはマーカーが入口経由で案内する</td></tr>
+              <tr><td>進行方向マーカー</td><td>クリアに向けた目標（まずエリア1の<b>ラ・フォルタレサ</b>、解放後は<b>放送本部</b>）の方向・名前・距離を、ダイヤ型のマーカーで画面とミニマップに表示する。目標が画面外のときは画面端に寄せて方向を示す。エンディング到達後は消える。マーカーは常時表示で、ON／OFFの切り替えはない。<b>目標が石壁や柵の囲いの中にあるときは、囲いの外にいる間マーカーが一番近い入口を指す</b>（名前は「ラ・フォルタレサ 入口」のようになる）。入口をくぐって中に入ると、元の目標に戻る。入口の場所には金色の玉を載せた門柱と明かりが立っていて、ミニマップと大きいマップにも門の印＋「入口」が出る</td></tr>
+              <tr><td>大きいマップ・目的地</td><td>ポーズ画面の「大きいマップ（島全体）」から開く（キーボードは <kbd>M</kbd> でも開ける）。開いている間はゲームが止まり、閉じるとポーズ画面に戻る。島全体に自分の位置と向き、拠点（未解放／解放済み）、対空砲サイト（稼働中／破壊済み）、ラ・フォルタレサ、放送本部のマークと地名が出る。マークを選ぶと<b>目的地</b>に設定でき、進行方向マーカーが本筋の目標ではなくその目的地を指すようになる。目的地に着くと自動で解除され本筋に戻り、本筋の目標のマークを選んでも手動で戻せる。目的地はセーブに保存される。発生中の事件（カルマイベント）も紫の印で出て目的地にでき、事件が終わると目的地は自動で解除される。拠点・要塞・放送本部の<b>入口</b>も門の印＋「入口」のラベルで常時表示され、目的地が囲いの中にあるときはマーカーが入口経由で案内する</td></tr>
               <tr><td>スキル</td><td>XPを貯めるとスキルポイントが入る。割り振りはポーズ画面の「スキルを割り振る」から開くスキルツリー画面で、虎（攻撃）6種／象（防御）6種を段階式に取得（十字キー／スティックで選択、Aで取得、Bでポーズに戻る）</td></tr>
               <tr><td>投擲物の選択</td><td>十字キー下 ／ <kbd>V</kbd> ― 石ころ→手榴弾→火炎瓶→肉（ベイト）の順に切り替える。選択中の投擲物と残数は画面右下に常時表示</td></tr>
               <tr><td>投げる</td><td>RB ／ <kbd>G</kbd> ― 選択中の投擲物を放物線で投げる（壁に当たるとその場に落ちる）</td></tr>
@@ -403,10 +407,8 @@
               <tr><td>手榴弾</td><td>着弾後まもなく爆発。範囲内の敵・動物に大ダメージ、警報装置も壊せる。音が大きく周囲の敵が警戒・発見状態になる。所持上限3個（敵ドロップと補給箱で補充）</td></tr>
               <tr><td>火炎瓶</td><td>着弾で割れて数秒間その場が燃える。炎の中の敵・動物は継続ダメージ。所持上限3個（敵ドロップと補給箱で補充）</td></tr>
               <tr><td>肉（ベイト）</td><td>投擲枠の1つ。前方に肉を投げる。近くの野生動物が集まり、そばの敵を襲う。肉は動物を倒すと時々手に入る</td></tr>
-              <tr><td>クラフト（注射作成）</td><td>Start ／ <kbd>Esc</kbd> ― プレイ中に注射作成パネルを開く（開いている間はゲームが止まる。中は十字キー／左スティックで選択、Aで作成、BまたはStartで閉じる。キーボードの <kbd>C</kbd> はカメラで使用中のため、開閉キーは <kbd>Esc</kbd>）</td></tr>
-              <tr><td>狩猟の注射</td><td><b>Y長押し</b>（0.4秒以上）／ LB ／ <kbd>T</kbd> ― 25秒間、敵と動物が壁越しでも見える（作り方はクラフトパネル（Start／<kbd>Esc</kbd>）で薬草2）</td></tr>
-              <tr><td>回復の注射</td><td><b>Y短押し</b> ／ <kbd>R</kbd> ― 体力を大きく即回復（作り方はクラフトパネル（Start／<kbd>Esc</kbd>）で薬草1）。※Yは注射専用です。回復の注射が使えないとき（所持なし・体力満タン）にYを押しても何も起きません。武器切替は十字キー右（順送り）／左（逆順）と数字キーで行います</td></tr>
-              <tr><td>薬草・USBメモリ</td><td>色の目立つ薬草と、各地に置かれたUSBメモリは近づいて <kbd>F</kbd> ／ X で採取・回収</td></tr>
+              <tr><td>クラフト（装備拡張）</td><td>Start ／ <kbd>Esc</kbd> ― プレイ中にクラフト画面を開く（ポーズ画面の「クラフト」ボタンからも開ける）。皮を使って弾薬ポーチ＆矢筒・救急ポーチを拡張する（開いている間はゲームが止まる。中は十字キー／左スティックで選択、Aで拡張、BまたはStartで閉じる。ポーズ画面から開いた場合は閉じるとポーズ画面に戻る。キーボードの <kbd>C</kbd> はカメラで使用中のため、開閉キーは <kbd>Esc</kbd>）</td></tr>
+              <tr><td>USBメモリ</td><td>各地に置かれたUSBメモリは近づいて <kbd>F</kbd> ／ X で回収</td></tr>
             </table>
             <div class="btnrow">
               <button class="btn" id="helpBackBtn" type="button">戻る</button>
@@ -419,12 +421,12 @@
           <div class="card">
             <h2>ポーズ</h2>
             <div class="quicknav">
-              <div class="quickStatus" id="quickStatus">スキルポイント 0 ／ 薬草 ×0 ／ 注射 狩猟0・回復0</div>
+              <div class="quickStatus" id="quickStatus">スキルポイント 0 ／ 皮 ×0</div>
               <div class="quickStatus" id="amigoStatus" style="margin-top:2px;">アミーゴ「ソル」（戦闘型）：元気</div>
               <div class="btnrow" style="margin-top:8px;">
                 <button class="btn small" id="openMapBtn" type="button">大きいマップ（島全体）</button>
                 <button class="btn small" id="jumpSkillBtn" type="button">スキルを割り振る</button>
-                <button class="btn small sub" id="jumpCraftBtn" type="button">クラフト（装備拡張）</button>
+                <button class="btn small sub" id="jumpCraftBtn" type="button">クラフト</button>
                 <button class="btn small sub" id="jumpAmigoBtn" type="button">アミーゴを交代する</button>
               </div>
             </div>
@@ -551,28 +553,30 @@
           </div>
         </div>
 
-        <!-- Craft panel（注射作成専用）― CARRY YOUのクラフト画面と同じ形：
-             プレイ中に専用ボタンで開き、開いている間はゲームが止まる -->
+        <!-- Craft panel（装備拡張）― プレイ中に専用ボタン（Start／Esc）で開き、
+             ポーズ画面の「クラフト」ボタンからも開ける。開いている間はゲームが止まる。
+             中身は皮で作る装備拡張のみ（弾薬ポーチ＆矢筒／救急ポーチ）で、作成処理は
+             ポーズ画面のクラフト欄と共通の doCraft() が担う -->
         <div class="overlay" id="craftScreen" hidden>
           <div class="card">
-            <h2>クラフト ― 注射（シリンジ）を作る</h2>
-            <p class="setnote" style="margin-top:2px;">十字キー／左スティックで選択 ― <b>A</b>で作成 ― <b>B</b>または<b>Start</b>で閉じる。キーボードは ↑↓で選択・<b>Enter</b>で作成・<b>Esc</b>で閉じる。開いている間、ゲームは止まります。</p>
-            <p class="setnote">素材：<b id="craftHerbCount">薬草 ×0</b>（野原の目立つ花を摘むと手に入る。時間でまた生える）</p>
+            <h2>クラフト ― 装備拡張</h2>
+            <p class="setnote" style="margin-top:2px;">十字キー／左スティックで選択 ― <b>A</b>で拡張 ― <b>B</b>または<b>Start</b>で閉じる。キーボードは ↑↓で選択・<b>Enter</b>で拡張・<b>Esc</b>で閉じる。開いている間、ゲームは止まります。ポーズ画面から開いた場合は、閉じるとポーズ画面に戻ります。</p>
+            <p class="setnote">素材：<b id="cpHides">皮 ×0</b>（動物を倒す・車を大破させると手に入る）</p>
             <div class="craftrow">
               <div>
-                <span class="cname">狩猟の注射</span> <span class="pips" id="cpSyrHuntPips"></span>
-                <div class="cdesc">使う（<b>Y長押し</b>／LB／<kbd>T</kbd>）と25秒間、敵と動物が壁越しでも見える。所持 <span id="cpSyrHuntCount">0</span> 本</div>
+                <span class="cname">弾薬ポーチ＆矢筒</span> <span class="pips" id="cpAmmoPips">○○</span>
+                <div class="cdesc" id="cpAmmoDesc">弾薬と矢の所持上限が上がる</div>
               </div>
-              <button class="btn small" id="cpSyrHuntBtn" type="button">作る（薬草2）</button>
+              <button class="btn small" id="cpAmmoBtn" type="button">拡張する</button>
             </div>
             <div class="craftrow">
               <div>
-                <span class="cname">回復の注射</span> <span class="pips" id="cpSyrHealPips"></span>
-                <div class="cdesc">使う（<b>Y短押し</b>／<kbd>R</kbd>）と体力を70即回復。所持 <span id="cpSyrHealCount">0</span> 本</div>
+                <span class="cname">救急ポーチ</span> <span class="pips" id="cpMedPips">○○</span>
+                <div class="cdesc" id="cpMedDesc">包帯の所持上限が上がる</div>
               </div>
-              <button class="btn small" id="cpSyrHealBtn" type="button">作る（薬草1）</button>
+              <button class="btn small" id="cpMedBtn" type="button">拡張する</button>
             </div>
-            <p class="setnote">ボタンの割り当てについて：Startは、このクラフトパネル専用にしました（Back（View）はポーズ画面を開きます）。注射を「使う」操作は<b>Yボタンが主</b>です（<b>Y短押し＝回復の注射／Y長押し＝狩猟の注射</b>）。LB（狩猟）／キーボード <kbd>R</kbd>・<kbd>T</kbd> も併用できます。L3（左スティック押し込み）はダッシュ専用で、注射には使いません。Yは注射専用で、武器切替にはなりません。武器切替は十字キー右（順送り）／左（逆順）と数字キーで行います。</p>
+            <p class="setnote">回復は包帯（<b>Y</b>ボタン／<kbd>H</kbd>）で行います。救急ポーチを拡張すると、包帯の所持上限が上がります。</p>
             <div class="btnrow">
               <button class="btn" id="craftCloseBtn" type="button">閉じる（B／Start）</button>
             </div>
@@ -585,14 +589,14 @@
         <div class="overlay" id="mapScreen" hidden>
           <div class="card">
             <h2>マップ ― 島全体</h2>
-            <p class="setnote" style="margin-top:2px;">行き先のマークを選ぶと<b>目的地</b>に設定でき、進行方向マーカーがその場所を指すようになります。目的地に着くと自動で解除され、本筋の目標（要塞→放送本部）に戻ります。拠点・要塞・放送本部の<b>入口</b>は門の印＋「入口」で常時表示され、目的地が囲いの中にあるときは、囲いの外にいる間マーカーが一番近い入口を指します（中に入ると目的地に戻ります）。本筋の目標のマークを選んでも、いつでも手動で戻せます。発生中の<b>事件（カルマイベント）</b>も紫の印で出て目的地にでき、その場合は事件が終わった時点で自動で解除されます。パッドは十字キー／左スティックでマークを選び <b>A</b>で決定、<b>B</b>でポーズに戻ります。キーボードは矢印キーで選び <b>Enter</b>で決定、<kbd>Esc</kbd>／<kbd>M</kbd>でポーズに戻ります。マウスはクリック、タッチはタップでも選べます。</p>
+            <p class="setnote" style="margin-top:2px;">行き先のマークを選ぶと<b>目的地</b>に設定でき、進行方向マーカーがその場所を指すようになります。目的地に着くと自動で解除され、本筋の目標（ラ・フォルタレサ→放送本部）に戻ります。拠点・ラ・フォルタレサ・放送本部の<b>入口</b>は門の印＋「入口」で常時表示され、目的地が囲いの中にあるときは、囲いの外にいる間マーカーが一番近い入口を指します（中に入ると目的地に戻ります）。本筋の目標のマークを選んでも、いつでも手動で戻せます。発生中の<b>事件（カルマイベント）</b>も紫の印で出て目的地にでき、その場合は事件が終わった時点で自動で解除されます。パッドは十字キー／左スティックでマークを選び <b>A</b>で決定、<b>B</b>でポーズに戻ります。キーボードは矢印キーで選び <b>Enter</b>で決定、<kbd>Esc</kbd>／<kbd>M</kbd>でポーズに戻ります。マウスはクリック、タッチはタップでも選べます。</p>
             <canvas id="bigMapCanvas" width="560" height="560" tabindex="0" aria-label="島全体のマップ"></canvas>
             <div class="mapInfo" id="bigMapInfo">―</div>
             <div class="mapLegend">
               <span class="lg" style="background:#e5482e;"></span>未解放の拠点
               <span class="lg" style="background:#58b06a;"></span>解放済みの拠点
-              <span class="lg" style="background:#f2b63c;"></span>鐘の塔（稼働中）
-              <span class="lg" style="background:#57b8a2;"></span>鐘の塔（停止済み）
+              <span class="lg" style="background:#f2b63c;"></span>対空砲サイト（稼働中）
+              <span class="lg" style="background:#57b8a2;"></span>対空砲サイト（破壊済み）
               <span class="lg" style="background:#ffd23c;"></span>いま指している目標／目的地
               <span class="lg" style="background:#ffe9a8;"></span>囲いの入口（門の印＋「入口」）
               <span class="lg" style="background:#b45ae0;"></span>発生中の事件（カルマ・目的地にできる）
@@ -616,12 +620,12 @@
             <p class="story" id="resultStory" style="margin-top:4px;"></p>
             <div class="bonus" id="bonusBox">未発見解放 ― 誰にも気づかれずに制圧した拠点がある（解放時にボーナス +50XP）</div>
             <table class="stats">
-              <tr><td>解放した拠点・要塞</td><td id="stOutposts">0 / 4</td></tr>
+              <tr><td>解放した拠点・ラ・フォルタレサ</td><td id="stOutposts">0 / 4</td></tr>
               <tr><td>カルマ／回収したUSBメモリ</td><td id="stKarma">Lv 0 ／ 0 個</td></tr>
-              <tr><td>止めた鐘の塔</td><td id="stTowers">0 / 2</td></tr>
+              <tr><td>破壊した対空砲サイト</td><td id="stTowers">0 / 2</td></tr>
               <tr><td>倒した兵士</td><td id="stKills">0</td></tr>
               <tr><td>うちテイクダウン</td><td id="stTd">0</td></tr>
-              <tr><td>倒した動物（野犬・スイギュウ・ジャガー）</td><td id="stBoars">0</td></tr>
+              <tr><td>倒した動物・大破させた車（野犬・ジャガー・車）</td><td id="stBoars">0</td></tr>
               <tr><td>獲得XP／スキルポイント残</td><td id="stXp">0 XP ／ 0</td></tr>
               <tr><td>取得したスキル</td><td id="stSkills">0 / 12</td></tr>
               <tr><td>所持している皮</td><td id="stHides">0</td></tr>
@@ -641,8 +645,8 @@
         <div class="overlay" id="endingScreen" hidden>
           <div class="endingBox">
             <p class="endingLine" id="endL1">送信設備の主電源を、切った。</p>
-            <p class="endingLine" id="endL2">スピーカーから、将軍の最後の放送が流れ出す――</p>
-            <p class="endingLine bcast" id="endL3">― 島内放送：「……秩序こそ、島の……」</p>
+            <p class="endingLine" id="endL2">スピーカーから、大統領の最後の放送が流れ出す――</p>
+            <p class="endingLine bcast" id="endL3">― 島内放送：「……国民よ、聞きなさい。私こそがこの島の……」</p>
             <p class="endingLine" id="endL4">ブツッ、という音とともに、声が途切れた。</p>
             <p class="endingLine last" id="endL5">島に、静けさが戻る。</p>
           </div>
@@ -650,7 +654,7 @@
       </div>
 
       <div class="underbar">
-        <span>操作：<kbd>WASD</kbd> 移動 ／ <kbd>Shift</kbd> ダッシュ ／ <kbd>←→</kbd> 振り向き ／ <kbd>1</kbd>〜<kbd>5</kbd> 武器選択 ／ 左クリック 射撃 ／ 右クリック長押し 狙う ／ <kbd>C</kbd> カメラで自動マーク（カメラ中は <kbd>E</kbd>／<kbd>Q</kbd>・ホイールで段階ズーム）／ <kbd>F</kbd> テイクダウン・調べる ／ <kbd>Ctrl</kbd> しゃがむ ／ <kbd>H</kbd> 回復 ／ <kbd>V</kbd> 投擲物の選択 ／ <kbd>G</kbd> 投げる ／ <kbd>Esc</kbd> クラフト（注射作成）／ パッド：Y短押し 回復の注射・Y長押し 狩猟の注射（LB・<kbd>T</kbd>／<kbd>R</kbd> でも可）／ L3 ダッシュ ／ <kbd>Tab</kbd> ポーズ</span>
+        <span>操作：<kbd>WASD</kbd> 移動 ／ <kbd>Shift</kbd> ダッシュ ／ <kbd>←→</kbd> 振り向き ／ <kbd>1</kbd>〜<kbd>4</kbd> 武器選択 ／ <kbd>Space</kbd> スプレーモ（EMP波動）／ 左クリック 射撃 ／ 右クリック長押し 狙う ／ <kbd>C</kbd> カメラで自動マーク（カメラ中は <kbd>E</kbd>／<kbd>Q</kbd>・ホイールで段階ズーム）／ <kbd>F</kbd> テイクダウン・調べる ／ <kbd>Ctrl</kbd> しゃがむ ／ <kbd>H</kbd> 回復 ／ <kbd>V</kbd> 投擲物の選択 ／ <kbd>G</kbd> 投げる ／ <kbd>Esc</kbd> クラフト（装備拡張）／ 十字キー上短押し カメラ ／ RB＋LB同時押し スプレーモ ／ Y 包帯 ／ L3 ダッシュ ／ <kbd>Tab</kbd> ポーズ</span>
         <span>画面をクリックするとマウスで振り向けます（ポインターロック対応ブラウザのみ）／ <kbd>Alt</kbd>＋<kbd>Enter</kbd> でフルスクリーン</span>
       </div>
     </div>
@@ -659,8 +663,8 @@
 "use strict";
 /* ============================================================
    FAR ISLE ― 本番 ―  レイキャスティング疑似3D
-   エリア1＋エリア2（島の北部）＋最終要塞「放送本部」：拠点9つ／鐘の塔4基／野犬・スイギュウ・ジャガー／武器5種／クラフト／スキルツリー
-   6式ブランチ：アミーゴ4匹（ソル／チコ／カイマン／ガヨ）から1匹を選んで同行できる。Yボタンは注射専用
+   エリア1＋エリア2（島の北部）＋最終要塞「放送本部」：拠点9つ／鐘の塔4基／野犬・車・ジャガー／武器5種／クラフト／スキルツリー
+   6式ブランチ：アミーゴ4匹（ソル／チコ／カイマン／ガヨ）から1匹を選んで同行できる。回復は包帯（Yボタン）のみ（注射は撤廃済み。薬草は見た目だけの装飾として配置）
    グラフィックは全面南国（カリブ海・コロニアル）展開済み：判定・配置・セーブは従来と共通
    酔い対策（第1弾と同一）：等速移動・慣性なし／回転速度上限／
    ヘッドボブなし／画面シェイクなし／視野角固定90度／照準常時表示
@@ -693,21 +697,21 @@ var bushes = [], rocks = [], bushCells = {};   /* 草むら {x,y,snow} ／ 岩�
 var playerSpawn = { x: 2.5, y: 2.5 };
 
 var OUTPOSTS = [
-  { id: 'A', name: '山道の関所', cx: 22.5, cy: 9.5,  travelX: 22.5, travelY: 12.5, supply: null },
-  { id: 'B', name: '山の村', cx: 34.5, cy: 26.5, travelX: 34.5, travelY: 27.5, supply: null },
-  { id: 'C', name: '岩山の砦',     cx: 35.5, cy: 6.5,  travelX: 33.5, travelY: 6.5,  supply: null },
-  { id: 'D', name: '要塞',         cx: 48.5, cy: 16.5, travelX: 46.5, travelY: 16.5, supply: null },
-  { id: 'E', name: '海辺の村',     cx: 10.5, cy: 8.5,  travelX: 10.5, travelY: 11.5, supply: null },
-  { id: 'F', name: '鉱山の拠点',   cx: 26.5, cy: 6.5,  travelX: 26.5, travelY: 11.5, supply: null },
-  { id: 'G', name: '岬の教会',     cx: 42.5, cy: 9.5,  travelX: 42.5, travelY: 16.5, supply: null },
-  { id: 'H', name: 'ラグーンの関所', cx: 16.5, cy: 21.5, travelX: 16.5, travelY: 26.5, supply: null },
+  { id: 'A', name: '関所プエルト・セコ', cx: 22.5, cy: 9.5,  travelX: 22.5, travelY: 12.5, supply: null },
+  { id: 'B', name: 'ビジャ・モンテ', cx: 34.5, cy: 26.5, travelX: 34.5, travelY: 27.5, supply: null },
+  { id: 'C', name: 'ロカ・フォルテ',     cx: 35.5, cy: 6.5,  travelX: 33.5, travelY: 6.5,  supply: null },
+  { id: 'D', name: 'ラ・フォルタレサ',         cx: 48.5, cy: 16.5, travelX: 46.5, travelY: 16.5, supply: null },
+  { id: 'E', name: 'プエブロ・デル・マール',     cx: 10.5, cy: 8.5,  travelX: 10.5, travelY: 11.5, supply: null },
+  { id: 'F', name: 'ミナ・ドゥラ',   cx: 26.5, cy: 6.5,  travelX: 26.5, travelY: 11.5, supply: null },
+  { id: 'G', name: 'イグレシア・デル・カボ',     cx: 42.5, cy: 9.5,  travelX: 42.5, travelY: 16.5, supply: null },
+  { id: 'H', name: '関所プエルト・ラグーナ', cx: 16.5, cy: 21.5, travelX: 16.5, travelY: 26.5, supply: null },
   { id: 'I', name: '放送本部の前哨', cx: 40.5, cy: 22.5, travelX: 41.5, travelY: 27.5, supply: null }
 ];
 var TOWERS = [
-  { id: 'T1', name: '西の鐘の塔', x: 23.5, y: 9.5,  cx: 23, cy: 9,  sector: 'west', stopped: false, travelX: 23.5, travelY: 11.5 },
-  { id: 'T2', name: '東の鐘の塔', x: 36.5, y: 5.5,  cx: 36, cy: 5,  sector: 'east', stopped: false, travelX: 36.5, travelY: 7.5 },
-  { id: 'T3', name: '北西の鐘の塔', x: 20.5, y: 14.5, cx: 20, cy: 14, sector: 'a2w', stopped: false, travelX: 20.5, travelY: 16.5 },
-  { id: 'T4', name: '北東の鐘の塔', x: 33.5, y: 16.5, cx: 33, cy: 16, sector: 'a2e', stopped: false, travelX: 33.5, travelY: 18.5 }
+  { id: 'T1', name: '西の対空砲サイト', x: 23.5, y: 9.5,  cx: 23, cy: 9,  sector: 'west', stopped: false, travelX: 23.5, travelY: 11.5 },
+  { id: 'T2', name: '東の対空砲サイト', x: 36.5, y: 5.5,  cx: 36, cy: 5,  sector: 'east', stopped: false, travelX: 36.5, travelY: 7.5 },
+  { id: 'T3', name: '北西の対空砲サイト', x: 20.5, y: 14.5, cx: 20, cy: 14, sector: 'a2w', stopped: false, travelX: 20.5, travelY: 16.5 },
+  { id: 'T4', name: '北東の対空砲サイト', x: 33.5, y: 16.5, cx: 33, cy: 16, sector: 'a2e', stopped: false, travelX: 33.5, travelY: 18.5 }
 ];
 var ALARM_DEFS = [
   { outpost: 'A', x: 20.5, y: 10.5, cx: 20, cy: 10 },
@@ -759,17 +763,27 @@ var REINFORCE = {
      北西の角と南西の角の空き地を海にする（豆野がマップに青く塗った範囲）。
      海岸線は重要な配置を避けて引いた：
      ・北西：放送本部（x32〜）と本部西の巡回路（x30.5）は陸のまま。南端は y12
-       （海辺の村・北西の鐘の塔・スイギュウの放牧地（14.5,16.5）には届かない）
+       （海辺の村・北西の鐘の塔・車の定位置（14.5,16.5）には届かない）
      ・南西：輸送小隊（カルマイベント）の進路 y60〜61 と、イベント発生地点
-       （12.5,62.5）周辺は陸のまま。南部のスイギュウ定位置（8.5,66.5）・薬草
-       （12.5,69.5）・住民定位置（12.5,72.5）・岩（12,68）も陸のポケットとして残す
+       （12.5,62.5）周辺は陸のまま。南部の車の定位置（8.5,66.5）・
+       住民定位置（12.5,72.5）・岩（12,68）も陸のポケットとして残す
      ・東岸（東の鐘の塔の南〜要塞の北。豆野がマップに赤く塗った範囲）：
        x43〜53（東端の外周セルまで）・y43〜51。その範囲に拠点・塔・警報・
-       敵配置と巡回路・動物・住民・薬草・USBメモリ・補給箱・イベント地点は
+       敵配置と巡回路・動物・住民・USBメモリ・補給箱・イベント地点は
        一切無い（実ファイルで全定義を確認済み）。沈むのは装飾の岩2つ
        （(44,45)・(48,50)）と草むら2つ（(44,48)・(44,49)）だけ。
        要塞の北壁（y54）の手前には陸2行（y52〜53）を残し、西入口・南入口への
        到達性は従来どおり（到達性は BFS で別途確認済み）
+     ・南東の角（要塞の南〜島の南東端。豆野がマップに黒く塗った範囲）：
+       x42〜53（東端の外周セルまで）・y65〜73（南端の外周セルまで）。
+       その範囲に拠点・塔・警報・敵配置と巡回路・動物・住民・
+       USBメモリ・補給箱・イベント地点は一切無い（実ファイルで全定義を
+       確認済み）。沈むのは装飾の木1本（(43,72)）だけ。
+       要塞の南壁（y62）の手前には東岸と同じく陸2行（y63〜64）を残し、
+       西入口・南入口への到達性は従来どおり。岩（(43,63)）と草むら
+       （(47,63)・(48,63)）は y63 の陸に残る。山の村（拠点B）の東の柵は
+       x41 で海の西側にあり、村の北・南の入口と移動地点にも影響しない
+       （到達性は BFS で別途確認済み）
      海セルには後段の配置（木・岩・草むら）が cellFree／grid===0 の検査で
      自動的に置かれなくなる。砂浜は海に接する陸セルを後段で beaches に集める */
   function seaRect(x0, y0, x1, y1){ for (var sy = y0; sy <= y1; sy++) for (var sx = x0; sx <= x1; sx++) grid[sy][sx] = 5; }
@@ -777,6 +791,7 @@ var REINFORCE = {
   seaRect(0, 62, 9, 64);      /* 南西の角（北の帯） */
   seaRect(0, 65, 6, 73);      /* 南西の角（西の帯） */
   seaRect(43, 43, 53, 51);    /* 東岸（東の鐘の塔の南〜要塞の北） */
+  seaRect(42, 65, 53, 73);    /* 南東の角（要塞の南〜島の南東端） */
   function set(x, y, v){ y += OY; if (x > 0 && y > 0 && x < MW - 1 && y < MH - 1) grid[y][x] = v; }
   function hWall(x0, x1, y, v){ for (var i = x0; i <= x1; i++) set(i, y, v); }
   function vWall(x, y0, y1, v){ for (var i = y0; i <= y1; i++) set(x, i, v); }
@@ -927,14 +942,15 @@ var REINFORCE = {
       beaches.push({ x: bx + .5, y: by + .5 });
   }
 })();
-/* 薬草（採取すると注射の素材。時間で再出現） */
-var PLANT_DEFS = [
+/* 薬草（見た目だけの装飾）：撤廃した薬草を、元の配置9か所にスプライトだけ戻したもの。
+   採取・所持・再出現などの機能は一切付けない：調べる対象にせず、spriteCells にも入れない
+   （当たり判定・視線・カバー配置に影響なし）、セーブにも書かない。回復は包帯のみ */
+var HERB_DECO_DEFS = [
   { x: 6.5, y: 16.5 }, { x: 16.5, y: 20.5 }, { x: 25.5, y: 13.5 },
   { x: 30.5, y: 18.5 }, { x: 40.5, y: 12.5 }, { x: 12.5, y: 27.5 },
   { x: 12.5, y: 15.5, a2: true }, { x: 30.5, y: 24.5, a2: true }, { x: 45.5, y: 16.5, a2: true }
 ];
-PLANT_DEFS.forEach(function(p){ if (p.a2) p.y += A2_SHIFT; else p.y += AREA_SHIFT; });
-var plants = [];
+HERB_DECO_DEFS.forEach(function(p){ if (p.a2) p.y += A2_SHIFT; else p.y += AREA_SHIFT; });
 /* USBメモリ（全12個、回収する収集要素。配置は旧ポスターと同一。通行は妨げない。
    セーブ互換のため内部名（POSTER_DEFS／postersPeeled）とセーブ項目名は旧名のまま） */
 var POSTER_DEFS = [
@@ -1179,11 +1195,12 @@ var wallTex = [null, makeWallTexture(1), makeWallTexture(2), makeWallTexture(3),
    壁の見た目だけを差し替える。タイル番号・当たり判定・視線判定は従来と共通で、
    全面展開では全域で wallTexA1（南国）を使う。旧 wallTex（山岳）は互換のため残置。
    雪は一切描かない。タッチは従来のなめらかフラット絵にそろえる。 */
-function makeWallTextureTropic(kind){
+function makeWallTextureTropic(kind, variant){
   var S = 256;
   var c = mkCanvas(S, S), g = ctx2(c);
   var x, y, i;
-  var seed = kind * 104729 + 733;
+  variant = variant | 0;
+  var seed = kind * 104729 + 733 + variant * 7919;
   function rnd(){ seed = (seed * 16807) % 2147483647; return (seed % 1000) / 1000; }
   function terraBand(){
     /* テラコッタ屋根瓦の帯（上部）：丸瓦の列をアーチで描く */
@@ -1203,17 +1220,41 @@ function makeWallTextureTropic(kind){
     for (i = 0; i < 7; i++)
       ellF(g, 14 + rnd() * 228, 226 + rnd() * 24, 15 + rnd() * 18, 7 + rnd() * 6, '#7a8a4a', 0.13);
   }
+  function signBoard(sx, sy, w, h, boardCol, textCol, text, fs){
+    /* 原色の看板（店のサイン）：少し傾けて貼る。壁の装飾のみ */
+    g.save(); g.translate(sx + w / 2, sy + h / 2); g.rotate(-0.045);
+    fillRR(g, -w / 2, -h / 2, w, h, 5, boardCol);
+    fillRR(g, -w / 2 + 4, -h / 2 + 4, w - 8, h - 8, 3, 'rgba(255,255,255,.16)');
+    g.fillStyle = textCol; g.font = '700 ' + fs + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(text, 0, 1);
+    g.restore(); g.textBaseline = 'alphabetic';
+  }
+  function graffiti(text, gx, gy, col, fs){
+    /* 反政府グラフィティ：スプレーの吹き付け風に、滲ませて二度描き＋飛沫。
+       壁テクスチャ内の装飾のみで、当たり判定・視界には一切関与しない */
+    g.save(); g.translate(gx, gy); g.rotate(-0.05);
+    g.font = 'italic 700 ' + fs + 'px sans-serif'; g.textAlign = 'left';
+    g.globalAlpha = 0.28; g.fillStyle = col;
+    g.fillText(text, 1.6, 1.6);
+    g.globalAlpha = 0.88;
+    g.fillText(text, 0, 0);
+    for (var gi = 0; gi < 14; gi++) circF(g, rnd() * 150 - 6, -rnd() * 16 + rnd() * 8, 0.8 + rnd() * 1.6, col);
+    g.restore(); g.globalAlpha = 1;
+  }
   if (kind === 1){
-    /* 石壁 → パステル漆喰のコロニアル壁（鎧戸つき窓＋テラコッタ帯） */
-    plasterMottle('#eec09a');
+    /* 石壁 → パステル漆喰のコロニアル壁（鎧戸つき窓＋テラコッタ帯）。
+       variant で壁ごとにパステルの色違い＋原色看板／グラフィティを割り当てる（見た目だけ） */
+    var baseCols = ['#eec09a', '#f3b7c4', '#bfe0cf', '#f6e2a0', '#bcd9ec'];
+    var shutCols = ['#2e8f86', '#d84f3a', '#2b5ea8', '#2e8f86', '#c23a6e'];
+    plasterMottle(baseCols[variant % 5]);
     terraBand();
     fillRR(g, -4, S - 22, S + 8, 26, 4, '#f6eeda');
-    /* 窓：白枠＋ターコイズの鎧戸（ルーバー） */
+    /* 窓：白枠＋色つき鎧戸（ルーバー） */
     fillRR(g, 84, 78, 88, 104, 8, '#f8f2e2');
     fillRR(g, 92, 86, 72, 88, 5, '#79b8c4');
     ellF(g, 116, 108, 20, 12, 'rgba(255,255,255,.4)');
-    fillRR(g, 62, 78, 22, 104, 6, '#2e8f86');
-    fillRR(g, 172, 78, 22, 104, 6, '#2e8f86');
+    fillRR(g, 62, 78, 22, 104, 6, shutCols[variant % 5]);
+    fillRR(g, 172, 78, 22, 104, 6, shutCols[variant % 5]);
     g.strokeStyle = 'rgba(16,70,64,.55)'; g.lineWidth = 3; g.lineCap = 'round';
     for (y = 88; y <= 172; y += 12){
       g.beginPath(); g.moveTo(65, y); g.lineTo(81, y + 4); g.stroke();
@@ -1223,6 +1264,11 @@ function makeWallTextureTropic(kind){
     /* 漆喰のひび（柔らかく1本だけ） */
     g.strokeStyle = 'rgba(120,80,50,.3)'; g.lineWidth = 2.2;
     g.beginPath(); g.moveTo(216, 70); g.quadraticCurveTo(208, 96, 214, 122); g.stroke();
+    /* variant ごとの飾り：原色看板とグラフィティ（窓の下の帯に収める） */
+    if (variant === 1) signBoard(140, 194, 104, 36, '#d8232a', '#ffd23c', 'TIENDA', 21);
+    else if (variant === 2) signBoard(12, 194, 112, 36, '#f2b63c', '#b02020', 'CANTINA', 19);
+    else if (variant === 3) graffiti('¡LIBERTAD!', 12, 222, '#d8232a', 27);
+    else if (variant === 4){ signBoard(148, 196, 90, 34, '#1d3f8f', '#ffffff', 'BAR', 21); graffiti('LIBERTAD', 14, 224, '#0e7d74', 17); }
   } else if (kind === 2){
     /* 木柵 → 色あせたターコイズ塗りの板柵＋木の横梁 */
     g.fillStyle = '#1f5a54'; g.fillRect(0, 0, S, S);
@@ -1284,8 +1330,9 @@ function makeWallTextureTropic(kind){
       });
     }
   } else {
-    /* 見張り台・祠の壁 → クリーム漆喰＋テラコッタ帯＋青い扉＋色旗のバナー */
-    plasterMottle('#f0dfba');
+    /* 見張り台・祠の壁 → クリーム漆喰＋テラコッタ帯＋青い扉＋色旗のバナー。
+       variant 1 はパステルブルーの漆喰＋グラフィティ */
+    plasterMottle(variant === 1 ? '#c6dcee' : '#f0dfba');
     terraBand();
     /* 窓（暖かい明かり＋白枠＋鎧戸） */
     fillRR(g, 20, 84, 72, 86, 9, '#f8f2e2');
@@ -1318,10 +1365,18 @@ function makeWallTextureTropic(kind){
     g.closePath(); g.fill();
     g.fillStyle = '#f2b63c'; g.fillRect(112, 112, 34, 7);
     circF(g, 129, 94, 8, '#f4ead2'); circF(g, 129, 94, 4, '#c23a6e');
+    if (variant === 1) graffiti('¡LIBERTAD!', 14, 240, '#d8232a', 19);
   }
   return c;
 }
 var wallTexA1 = [null, makeWallTextureTropic(1), makeWallTextureTropic(2), makeWallTextureTropic(3), makeWallTextureTropic(4), makeWallTextureTropic(5)];
+/* 壁のバリエーション（見た目だけ）：石壁（1）はパステル5種（うち看板2種・グラフィティ2種）、
+   見張り台の壁（3）は2種（うちグラフィティ1種）。render() が当たったセルの座標ハッシュで
+   決めるので、同じ壁はいつも同じ柄になる。壁の有無・配置・判定は一切変えない */
+var wallVarTex = {
+  1: [wallTexA1[1], makeWallTextureTropic(1, 1), makeWallTextureTropic(1, 2), makeWallTextureTropic(1, 3), makeWallTextureTropic(1, 4)],
+  3: [wallTexA1[3], makeWallTextureTropic(3, 1)]
+};
 
 function makeTreeSprite(){
   /* 松の木：柔らかい幹＋丸い樹冠の重なり＋雪 */
@@ -1439,20 +1494,22 @@ function personBase(g, o){
 function makeSoldierSprite(kind){
   var c = mkCanvas(192, 256), g = ctx2(c); g.scale(2, 2);
   if (kind === 'dead'){
-    ellF(g, 40, 108, 34, 12, '#7a7a52');
-    ellF(g, 34, 104, 24, 8, '#8a8a68', 0.8);
+    /* 倒れた兵士も白い軍服のまま（政権軍の制服色に合わせる） */
+    ellF(g, 40, 108, 34, 12, '#dddacd');
+    ellF(g, 34, 104, 24, 8, '#cbc8ba', 0.8);
     circF(g, 84, 106, 7.4, '#c9a184');
     fillRR(g, 16, 88, 28, 7, 3.5, '#2e2e2e');
     return c;
   }
   if (kind === 'heavy'){
-    /* 南国仕様：重装でも防寒ではなく、砂色の重装甲＋茶系パンツに色替え（体型・装備の形は不変） */
-    personBase(g, { leg: '#4a4238', boot: '#2b241c', coat: '#6e5c42', belt: '#3d3428' });
-    fillRR(g, 24, 42, 48, 55, 10, '#6e5c42');
-    fillRR(g, 30, 48, 15, 24, 5, '#857252'); fillRR(g, 51, 48, 15, 24, 5, '#857252');
+    /* 政権軍の白い軍服（重装）：白基調の重装甲＋明るいグレーのパンツ。
+       体型・装備の形は不変で、赤いバンダナと装甲の厚みで通常兵と見分ける */
+    personBase(g, { leg: '#b3afa1', boot: '#2b241c', coat: '#e9e7de', belt: '#33302a' });
+    fillRR(g, 24, 42, 48, 55, 10, '#e9e7de');
+    fillRR(g, 30, 48, 15, 24, 5, '#d5d2c6'); fillRR(g, 51, 48, 15, 24, 5, '#d5d2c6');
     fillRR(g, 20, 42, 56, 8, 4, '#8c2f23');
-    ellF(g, 21, 46, 10, 7, '#574a36'); ellF(g, 75, 46, 10, 7, '#574a36');
-    ellF(g, 21, 43.4, 9, 3.4, '#9a8a6a', 0.9); ellF(g, 75, 43.4, 9, 3.4, '#9a8a6a', 0.9);
+    ellF(g, 21, 46, 10, 7, '#c6c3b6'); ellF(g, 75, 46, 10, 7, '#c6c3b6');
+    ellF(g, 21, 43.4, 9, 3.4, '#e3e0d4', 0.9); ellF(g, 75, 43.4, 9, 3.4, '#e3e0d4', 0.9);
     [[32, 56], [64, 56], [32, 82], [64, 82]].forEach(function(p){ circF(g, p[0], p[1], 1.9, '#22251f'); });
     g.save(); g.translate(48, 63); g.rotate(0.6); fillRR(g, -35, -4.5, 70, 9, 4, '#6e5133'); g.restore();
     g.fillStyle = '#c9a23a';
@@ -1463,27 +1520,28 @@ function makeSoldierSprite(kind){
     circF(g, 48, 31, 11.5, '#c9a184');
     g.fillStyle = '#8c2f23'; g.beginPath(); g.arc(48, 29, 12.4, Math.PI, 0); g.quadraticCurveTo(60, 33, 48, 31); g.quadraticCurveTo(36, 33, 35.6, 29); g.closePath(); g.fill();
     fillRR(g, 35, 24.6, 26, 5.4, 2.7, '#8c2f23');
-    fillRR(g, 41, 15, 14, 6.4, 3, '#857252');
+    fillRR(g, 41, 15, 14, 6.4, 3, '#d5d2c6');
     fillRR(g, 39, 33.4, 18, 3.6, 1.8, '#1c1c1c');
     ellF(g, 48, 39, 7, 1.8, 'rgba(20,16,12,.5)');
     return c;
   }
-  /* 南国仕様：明るいカーキの軍装＋半袖（前腕は肌色で上描き）。形・装備は不変、色と袖だけ熱帯化 */
-  personBase(g, { leg: '#5c5a44', boot: '#2e2a22', coat: '#8a8a5e', belt: '#3a382c' });
+  /* 政権軍の白い軍服（通常兵）：白基調の軍装＋半袖（前腕は肌色で上描き）。
+     形・装備は不変で、白いヘルメットと赤い肩章の帯で政権軍と分かるようにする */
+  personBase(g, { leg: '#d9d6c9', boot: '#2e2a22', coat: '#f0eee6', belt: '#2f2d26' });
   fillRR(g, 17, 66, 13, 17, 6, '#c9a184'); fillRR(g, 66, 66, 13, 17, 6, '#c9a184');
-  fillRR(g, 30, 60, 36, 9, 4, '#6e6e4c');
-  fillRR(g, 41, 47, 14, 21, 4, '#9a9a72');
+  fillRR(g, 30, 60, 36, 9, 4, '#dcd9cd');
+  fillRR(g, 41, 47, 14, 21, 4, '#f7f5ee');
   fillRR(g, 30, 42, 36, 7, 3.5, '#c23a2e');
-  fillRR(g, 33, 51, 11, 13, 3, '#747452'); fillRR(g, 52, 51, 11, 13, 3, '#747452');
-  fillRR(g, 33, 51, 11, 3, 1.5, 'rgba(0,0,0,.25)'); fillRR(g, 52, 51, 11, 3, 1.5, 'rgba(0,0,0,.25)');
-  fillRR(g, 55, 43, 5.4, 27, 2.7, '#666648');
-  fillRR(g, 32, 102, 13, 11, 4, '#747452'); fillRR(g, 51, 102, 13, 11, 4, '#747452');
-  fillRR(g, 21, 80, 9, 7, 3, '#8a8a5e'); fillRR(g, 66, 80, 9, 7, 3, '#8a8a5e');
+  fillRR(g, 33, 51, 11, 13, 3, '#d5d2c6'); fillRR(g, 52, 51, 11, 13, 3, '#d5d2c6');
+  fillRR(g, 33, 51, 11, 3, 1.5, 'rgba(0,0,0,.18)'); fillRR(g, 52, 51, 11, 3, 1.5, 'rgba(0,0,0,.18)');
+  fillRR(g, 55, 43, 5.4, 27, 2.7, '#c4c1b2');
+  fillRR(g, 32, 102, 13, 11, 4, '#d5d2c6'); fillRR(g, 51, 102, 13, 11, 4, '#d5d2c6');
+  fillRR(g, 21, 80, 9, 7, 3, '#f0eee6'); fillRR(g, 66, 80, 9, 7, 3, '#f0eee6');
   /* 武器（ライフル） */
   g.save(); g.translate(79, 62); g.rotate(-0.05); fillRR(g, -13, -4, 27, 8, 4, '#232323'); fillRR(g, 12, -3, 9, 5, 2.5, '#3a3a3a'); g.restore();
-  /* 頭：ヘルメット（明るいカーキ） */
-  g.fillStyle = '#747452'; g.beginPath(); g.arc(48, 29, 12.4, Math.PI, 0); g.quadraticCurveTo(59, 32, 48, 30.4); g.quadraticCurveTo(37, 32, 35.6, 29); g.closePath(); g.fill();
-  fillRR(g, 35, 24.8, 26, 4.6, 2.3, '#747452');
+  /* 頭：ヘルメット（白） */
+  g.fillStyle = '#e8e5da'; g.beginPath(); g.arc(48, 29, 12.4, Math.PI, 0); g.quadraticCurveTo(59, 32, 48, 30.4); g.quadraticCurveTo(37, 32, 35.6, 29); g.closePath(); g.fill();
+  fillRR(g, 35, 24.8, 26, 4.6, 2.3, '#e8e5da');
   return c;
 }
 function makeWolfSprite(dead, pal){
@@ -1517,53 +1575,61 @@ function makeWolfSprite(dead, pal){
   triF(g, 102, 57, 105.4, 57, 103.6, 62, '#e8e8e8');
   return c;
 }
-function makeYakSprite(dead, pal){
-  /* スイギュウ：濃い灰色の体＋大きく湾曲した角＋肩のこぶ（従来と同サイズ）
-     pal を渡すと体色と角の色だけ差し替えられる（現在は野生用に pal なしで使う） */
-  var P = pal || { deadMain: '#43464c', deadHead: '#37393e', deadHi: '#55585e',
-    leg: '#33353a', body: '#4b4e54', bodyHi: '#5b5f66', belly: '#3f4249', hump: '#5b5f66',
-    head: '#43464c', headHi: '#585c63', ear: '#43464c', horn: '#d8cdb4', muzzle: '#676c74', tail: '#33353a' };
+function makeCarSprite(dead){
+  /* 車（旧スイギュウ枠）：ヤーラ風クラシックカーの側面。進行方向は右（旧スイギュウの
+     頭側）。キャンバス・占有範囲は旧スイギュウと同サイズ。挙動・性能は従来どおりで、
+     見た目と表示名だけ車に差し替えたもの */
   var c = mkCanvas(256, 224), g = ctx2(c); g.scale(2, 2);
   if (dead){
-    ellF(g, 60, 89, 43, 14.5, P.deadMain);
-    ellF(g, 102, 91, 14.5, 10, P.deadHead);
-    ellF(g, 48, 84, 22, 6, P.deadHi, 0.7);
+    /* 大破した残骸：潰れた車体＋割れた窓＋外れた前輪 */
+    ellF(g, 62, 97, 46, 7, 'rgba(20,16,12,.35)');
+    fillRR(g, 13, 72, 104, 20, 7, '#4a423c');
+    fillRR(g, 13, 72, 104, 6, 3, '#5a5049');
+    fillRR(g, 40, 61, 46, 13, 6, '#443c36');
+    fillRR(g, 45, 63.5, 36, 8, 3, '#39434c');
+    g.strokeStyle = 'rgba(230,240,245,.75)'; g.lineWidth = 1.4;
+    g.beginPath(); g.moveTo(48, 64); g.lineTo(62, 71); g.moveTo(62, 64); g.lineTo(50, 71); g.moveTo(66, 64); g.lineTo(76, 71); g.stroke();
+    circF(g, 32, 92, 10.5, '#232428'); circF(g, 32, 92, 4.8, '#8b9096');
+    circF(g, 108, 99, 8.5, '#232428'); circF(g, 108, 99, 3.8, '#8b9096');
+    fillRR(g, 100, 84, 15, 5, 2, '#6d675f');
+    ellF(g, 52, 52, 9, 6, 'rgba(200,200,200,.4)'); ellF(g, 60, 44, 7, 5, 'rgba(200,200,200,.3)');
     return c;
   }
-  fillRR(g, 29, 72, 11, 36, 5, P.leg); fillRR(g, 51, 74, 11, 34, 5, P.leg);
-  fillRR(g, 75, 74, 11, 34, 5, P.leg); fillRR(g, 93, 72, 11, 36, 5, P.leg);
-  ellF(g, 62, 56, 45, 30.5, P.body);
-  ellF(g, 58, 45, 37, 20.5, P.bodyHi);
-  ellF(g, 62, 74, 38, 10, P.belly, 0.8);
-  ellF(g, 52, 29, 18.5, 10.5, P.hump);
-  /* 掛け布（くすんだティール地に生成りの縁と菱形） */
-  fillRR(g, 29, 37, 48, 26, 6, '#2e6f6a');
-  fillRR(g, 29, 37, 48, 5, 2.5, '#e3d9bd'); fillRR(g, 29, 58, 48, 5, 2.5, '#e3d9bd');
-  g.fillStyle = '#e3d9bd';
-  [41, 54, 67].forEach(function(dx){
-    g.beginPath(); g.moveTo(dx, 44.6); g.lineTo(dx + 5.4, 50.6); g.lineTo(dx, 56.6); g.lineTo(dx - 5.4, 50.6); g.closePath(); g.fill();
-  });
-  [34, 46, 58, 70].forEach(function(fx){ fillRR(g, fx - 1.6, 63, 3.2, 5.4, 1.6, '#e3d9bd'); });
-  ellF(g, 101, 60, 16.5, 14.5, P.head);
-  ellF(g, 99, 50, 11, 7, P.headHi);
-  ellF(g, 89, 55, 6, 4, P.ear); ellF(g, 113, 55, 6, 4, P.ear);
-  /* 大きく湾曲した角：根元から外へ大きく張り出し、先端が上を向く */
-  g.strokeStyle = P.horn; g.lineWidth = 6.5; g.lineCap = 'round';
-  g.beginPath(); g.moveTo(93, 48); g.quadraticCurveTo(70, 24, 48, 34); g.quadraticCurveTo(40, 39, 44, 51); g.stroke();
-  g.beginPath(); g.moveTo(109, 48); g.quadraticCurveTo(118, 30, 122, 38); g.quadraticCurveTo(124, 44, 121, 53); g.stroke();
-  ellF(g, 108, 68, 8.5, 6.4, P.muzzle);
-  circF(g, 104.5, 68, 1.7, '#26262a'); circF(g, 111.5, 68, 1.7, '#26262a');
-  circF(g, 97, 55, 3.1, '#101114');
-  g.strokeStyle = P.tail; g.lineWidth = 4.4;
-  g.beginPath(); g.moveTo(19, 50); g.quadraticCurveTo(7, 56, 10, 71); g.stroke();
+  var body = '#43a8b8', bodyHi = '#63c2cf', bodyLo = '#2f7d8a',
+      cream = '#efe6c8', win = '#cfe9ef', tire = '#232428', chrome = '#d7dce2';
+  /* タイヤ（車体の下から覗く） */
+  circF(g, 34, 90, 12, tire); circF(g, 96, 90, 12, tire);
+  /* キャビンと窓 */
+  fillRR(g, 38, 32, 50, 27, 8, body);
+  fillRR(g, 43, 36, 40, 15, 5, win);
+  fillRR(g, 60, 36, 6, 15, 2, body);
+  ellF(g, 63, 33.5, 21, 3.6, bodyHi, 0.85);
+  /* 車体（ロングノーズ気味の2ドアクーペ） */
+  fillRR(g, 10, 54, 108, 32, 9, body);
+  ellF(g, 62, 59, 45, 6.5, bodyHi, 0.55);
+  fillRR(g, 10, 78, 108, 8, 4, bodyLo);
+  /* 生成りのサイドラインとドアまわり */
+  fillRR(g, 10, 70, 108, 4.5, 2, cream);
+  fillRR(g, 66, 57, 2, 27, 1, 'rgba(16,50,58,.4)');
+  fillRR(g, 70, 61, 8, 2.6, 1.3, chrome);
+  /* ホイールアーチの影とハブキャップ */
+  ellF(g, 34, 85, 14.5, 5.5, 'rgba(10,30,36,.3)'); ellF(g, 96, 85, 14.5, 5.5, 'rgba(10,30,36,.3)');
+  circF(g, 34, 90, 5.4, chrome); circF(g, 96, 90, 5.4, chrome);
+  circF(g, 34, 90, 2, '#7d838a'); circF(g, 96, 90, 2, '#7d838a');
+  /* ライトとバンパー */
+  circF(g, 115, 61, 4.2, '#ffe9a8');
+  g.strokeStyle = '#8a6d1f'; g.lineWidth = 1.2; g.beginPath(); g.arc(115, 61, 4.2, 0, 7); g.stroke();
+  fillRR(g, 10, 59, 3.4, 6.5, 1.6, '#d84b32');
+  fillRR(g, 106, 82, 15, 5, 2.4, chrome); fillRR(g, 7, 82, 13, 5, 2.4, chrome);
   return c;
 }
 function makeHunterSprite(){
-  /* ハンター：ジャングル色のフード＋弓＋矢筒＋赤いスカーフ（南国仕様に色替え） */
+  /* ハンター：白い軍服＋白いフード＋弓＋矢筒＋赤いスカーフ。
+     軍服の基調は他の兵科と同じ白にし、フードと弓・矢筒の形で見分ける */
   var c = mkCanvas(192, 256), g = ctx2(c); g.scale(2, 2);
-  personBase(g, { leg: '#3a3f35', boot: '#22251f', coat: '#4a6b52', belt: null });
-  fillRR(g, 30, 60, 36, 9, 4, '#3d5a44');
-  fillRR(g, 41, 47, 14, 21, 4, '#5d8266');
+  personBase(g, { leg: '#cac7b8', boot: '#22251f', coat: '#eceade', belt: null });
+  fillRR(g, 30, 60, 36, 9, 4, '#d8d5c8');
+  fillRR(g, 41, 47, 14, 21, 4, '#f6f4ec');
   /* 矢筒と矢 */
   g.save(); g.translate(16.5, 52); g.rotate(0.1); fillRR(g, -4.5, -13, 9, 27, 4, '#5d4020'); fillRR(g, -4.5, -13, 9, 6, 3, '#4a3319'); g.restore();
   g.strokeStyle = '#c8b490'; g.lineWidth = 2.1; g.lineCap = 'round';
@@ -1582,13 +1648,13 @@ function makeHunterSprite(){
   /* フードと顔の影（目は光る点ではなく柔らかい影の中の目） */
   circF(g, 48, 33, 10.5, '#c9a184');
   ellF(g, 44.8, 34, 1.6, 2.1, '#241d16'); ellF(g, 51.2, 34, 1.6, 2.1, '#241d16');
-  g.fillStyle = '#2f4a38';
+  g.fillStyle = '#e3e0d3';
   g.beginPath();
   g.moveTo(32.6, 39); g.quadraticCurveTo(35, 12, 48, 10.6); g.quadraticCurveTo(61, 12, 63.4, 39);
   g.quadraticCurveTo(57, 43, 55.4, 37); g.quadraticCurveTo(52, 24, 48, 23.4);
   g.quadraticCurveTo(44, 24, 40.6, 37); g.quadraticCurveTo(39, 43, 32.6, 39);
   g.closePath(); g.fill();
-  g.strokeStyle = '#5d8266'; g.lineWidth = 2.1;
+  g.strokeStyle = '#c9c6b8'; g.lineWidth = 2.1;
   g.beginPath(); g.moveTo(35.4, 37.4); g.quadraticCurveTo(48, 15.4, 60.6, 37.4); g.stroke();
   return c;
 }
@@ -1621,19 +1687,20 @@ function personSideBase(g, o){
   ellF(g, 51.5, 31.5, 1.6, 2.1, '#241d16');
 }
 function helmetDome(g, cx){
-  g.fillStyle = '#747452'; g.beginPath(); g.arc(cx, 29, 12.4, Math.PI, 0);
+  /* ヘルメットは白（政権軍の軍服に合わせる） */
+  g.fillStyle = '#e8e5da'; g.beginPath(); g.arc(cx, 29, 12.4, Math.PI, 0);
   g.quadraticCurveTo(cx + 11, 32, cx, 30.4); g.quadraticCurveTo(cx - 11, 32, cx - 12.4, 29); g.closePath(); g.fill();
 }
 function makeSoldierBackSprite(kind){
   var c = mkCanvas(192, 256), g = ctx2(c); g.scale(2, 2);
   if (kind === 'heavy'){
-    personBackBase(g, { leg: '#4a4238', boot: '#2b241c', coat: '#6e5c42', belt: '#3d3428' });
-    fillRR(g, 24, 42, 48, 55, 10, '#6e5c42');
+    personBackBase(g, { leg: '#b3afa1', boot: '#2b241c', coat: '#e9e7de', belt: '#33302a' });
+    fillRR(g, 24, 42, 48, 55, 10, '#e9e7de');
     /* 背中の防弾プレート（背面だと分かる要） */
-    fillRR(g, 29, 47, 38, 44, 8, '#574a36');
-    fillRR(g, 29, 47, 38, 7, 3.5, 'rgba(255,255,255,.10)');
+    fillRR(g, 29, 47, 38, 44, 8, '#d0cdc0');
+    fillRR(g, 29, 47, 38, 7, 3.5, 'rgba(255,255,255,.35)');
     [[33, 56], [63, 56], [33, 84], [63, 84]].forEach(function(p){ circF(g, p[0], p[1], 1.9, '#22251f'); });
-    ellF(g, 21, 46, 10, 7, '#574a36'); ellF(g, 75, 46, 10, 7, '#574a36');
+    ellF(g, 21, 46, 10, 7, '#c6c3b6'); ellF(g, 75, 46, 10, 7, '#c6c3b6');
     /* 斜めに背負った太い散弾銃 */
     g.save(); g.translate(48, 68); g.rotate(0.55); fillRR(g, -32, -5.5, 64, 11, 5, '#1c1c1c'); fillRR(g, 30, -4, 9, 7, 3, '#333333'); g.restore();
     fillRR(g, 40, 92, 16, 10, 4, '#262824');
@@ -1646,33 +1713,33 @@ function makeSoldierBackSprite(kind){
     circF(g, 48, 36.5, 4, '#7a281d');
     return c;
   }
-  personBackBase(g, { leg: '#5c5a44', boot: '#2e2a22', coat: '#8a8a5e', belt: '#3a382c' });
+  personBackBase(g, { leg: '#d9d6c9', boot: '#2e2a22', coat: '#f0eee6', belt: '#2f2d26' });
   fillRR(g, 17, 66, 13, 17, 6, '#c9a184'); fillRR(g, 66, 66, 13, 17, 6, '#c9a184');
   /* バックパック（背面の目印）＋上に巻いたマット */
-  fillRR(g, 33, 43.5, 30, 8.6, 4, '#9a9a72');
-  fillRR(g, 34, 52, 28, 33, 6, '#6e6e4c');
-  fillRR(g, 34, 52, 28, 9, 4, '#7a7a58');
-  fillRR(g, 44, 68, 8, 10, 3, '#5d5d42');
+  fillRR(g, 33, 43.5, 30, 8.6, 4, '#e3e0d3');
+  fillRR(g, 34, 52, 28, 33, 6, '#d5d2c4');
+  fillRR(g, 34, 52, 28, 9, 4, '#c4c1b2');
+  fillRR(g, 44, 68, 8, 10, 3, '#b3b09e');
   circF(g, 48, 61, 2.1, '#c9a23a');
-  fillRR(g, 30, 94, 8, 11, 3, '#747452');
+  fillRR(g, 30, 94, 8, 11, 3, '#d5d2c6');
   /* 斜めに背負ったライフル（バックパックの上から銃身が見える） */
   g.save(); g.translate(48, 66); g.rotate(-0.55); fillRR(g, -31, -3.5, 62, 7, 3.5, '#232323'); fillRR(g, 29, -2.5, 8, 5, 2.5, '#3a3a3a'); g.restore();
   /* ヘルメット背面：ドーム＋後ろのつば＋首当て */
   helmetDome(g, 48);
-  fillRR(g, 35, 24.8, 26, 4.6, 2.3, '#747452');
-  fillRR(g, 39, 33.5, 18, 8, 3, '#666648');
+  fillRR(g, 35, 24.8, 26, 4.6, 2.3, '#e8e5da');
+  fillRR(g, 39, 33.5, 18, 8, 3, '#cfccc0');
   return c;
 }
 function makeSoldierSideSprite(kind){
   var c = mkCanvas(192, 256), g = ctx2(c); g.scale(2, 2);
   if (kind === 'heavy'){
-    personSideBase(g, { leg: '#4a4238', legDark: '#3d362c', boot: '#2b241c', coat: '#6e5c42', belt: '#3d3428' });
-    fillRR(g, 36, 42, 27, 55, 9, '#6e5c42');
-    fillRR(g, 41, 48, 13, 24, 5, '#857252');
+    personSideBase(g, { leg: '#b3afa1', legDark: '#a09c8e', boot: '#2b241c', coat: '#e9e7de', belt: '#33302a' });
+    fillRR(g, 36, 42, 27, 55, 9, '#e9e7de');
+    fillRR(g, 41, 48, 13, 24, 5, '#d5d2c6');
     fillRR(g, 36, 42, 27, 7, 3.5, '#8c2f23');
-    ellF(g, 58, 45, 9, 6.5, '#574a36');
+    ellF(g, 58, 45, 9, 6.5, '#c6c3b6');
     /* 前腕を伸ばして散弾銃を前方（右）へ構える */
-    fillRR(g, 54, 55, 14, 9, 4, '#6e5c42');
+    fillRR(g, 54, 55, 14, 9, 4, '#e9e7de');
     g.save(); g.translate(68, 61); g.rotate(-0.04); fillRR(g, -6, -5.5, 30, 11, 5, '#1c1c1c'); fillRR(g, 22, -4, 10, 6, 3, '#333333'); g.restore();
     circF(g, 66, 62, 4.6, '#c9a184');
     /* バンダナ横顔：結び目は後ろ（左）、バイザーは前方（右） */
@@ -1683,27 +1750,27 @@ function makeSoldierSideSprite(kind){
     fillRR(g, 50, 33.4, 11, 3.6, 1.8, '#1c1c1c');
     return c;
   }
-  personSideBase(g, { leg: '#5c5a44', legDark: '#4c4a38', boot: '#2e2a22', coat: '#8a8a5e', belt: '#3a382c' });
+  personSideBase(g, { leg: '#d9d6c9', legDark: '#c4c1b2', boot: '#2e2a22', coat: '#f0eee6', belt: '#2f2d26' });
   fillRR(g, 51, 64, 11, 17, 5, '#c9a184');
   /* 背中側（左）に膨らむバックパック */
-  fillRR(g, 29, 50, 12, 30, 5, '#6e6e4c');
-  fillRR(g, 29, 50, 12, 6, 3, '#7a7a58');
-  fillRR(g, 44, 51, 11, 13, 3, '#747452');
+  fillRR(g, 29, 50, 12, 30, 5, '#d5d2c4');
+  fillRR(g, 29, 50, 12, 6, 3, '#c4c1b2');
+  fillRR(g, 44, 51, 11, 13, 3, '#d5d2c6');
   fillRR(g, 38, 42, 23, 7, 3.5, '#c23a2e');
   /* 前腕を伸ばしてライフルを前方（右）へ構える */
-  fillRR(g, 54, 55, 13, 9, 4, '#8a8a5e');
+  fillRR(g, 54, 55, 13, 9, 4, '#f0eee6');
   g.save(); g.translate(66, 60); g.rotate(-0.04); fillRR(g, -8, -4, 28, 8, 4, '#232323'); fillRR(g, 18, -3, 10, 5, 2.5, '#3a3a3a'); g.restore();
   circF(g, 64, 61, 4.4, '#c9a184');
   /* ヘルメット横向き：つばは前方（右）に長く */
   helmetDome(g, 48);
-  fillRR(g, 36.5, 24.8, 27, 4.6, 2.3, '#747452');
+  fillRR(g, 36.5, 24.8, 27, 4.6, 2.3, '#e8e5da');
   return c;
 }
 function makeHunterBackSprite(){
-  /* ハンター後ろ姿：フード背面＋背中の矢筒と矢＋斜めに背負った弓＋スカーフの垂れ */
+  /* ハンター後ろ姿：白いフード背面＋背中の矢筒と矢＋斜めに背負った弓＋スカーフの垂れ */
   var c = mkCanvas(192, 256), g = ctx2(c); g.scale(2, 2);
-  personBackBase(g, { leg: '#3a3f35', boot: '#22251f', coat: '#4a6b52', belt: null });
-  fillRR(g, 30, 60, 36, 9, 4, '#3d5a44');
+  personBackBase(g, { leg: '#cac7b8', boot: '#22251f', coat: '#eceade', belt: null });
+  fillRR(g, 30, 60, 36, 9, 4, '#d8d5c8');
   /* 肩口から覗く矢（フードの両脇） */
   g.strokeStyle = '#c8b490'; g.lineWidth = 2.1; g.lineCap = 'round';
   g.beginPath(); g.moveTo(36, 48); g.lineTo(30.5, 29); g.moveTo(60, 48); g.lineTo(65.5, 29); g.stroke();
@@ -1722,44 +1789,44 @@ function makeHunterBackSprite(){
   triF(g, 49, 45, 55.5, 57, 54, 44, '#8c2f23');
   fillRR(g, 57, 65, 11, 10, 4, '#6d5133'); circF(g, 62.5, 69, 2, '#c9a23a');
   /* フード背面：頭全体を覆う（顔は出ない）。てっぺんのとんがり付き */
-  triF(g, 40, 21, 56, 21, 49.5, 7.5, '#2f4a38');
-  circF(g, 48, 31, 12.6, '#2f4a38');
-  g.strokeStyle = '#5d8266'; g.lineWidth = 2.1; g.lineCap = 'round';
+  triF(g, 40, 21, 56, 21, 49.5, 7.5, '#e3e0d3');
+  circF(g, 48, 31, 12.6, '#e3e0d3');
+  g.strokeStyle = '#c9c6b8'; g.lineWidth = 2.1; g.lineCap = 'round';
   g.beginPath(); g.moveTo(37.5, 36); g.quadraticCurveTo(48, 17, 58.5, 36); g.stroke();
   return c;
 }
 function makeHunterSideSprite(){
-  /* ハンター横向き（右向き）：フードの横顔＋前方に構えた弓＋背中の矢筒 */
+  /* ハンター横向き（右向き）：白いフードの横顔＋前方に構えた弓＋背中の矢筒 */
   var c = mkCanvas(192, 256), g = ctx2(c); g.scale(2, 2);
-  personSideBase(g, { leg: '#3a3f35', legDark: '#2f342c', boot: '#22251f', coat: '#4a6b52', belt: null });
+  personSideBase(g, { leg: '#cac7b8', legDark: '#b5b2a4', boot: '#22251f', coat: '#eceade', belt: null });
   /* 背中側（左）の矢筒と矢 */
   g.strokeStyle = '#c8b490'; g.lineWidth = 2; g.lineCap = 'round';
   g.beginPath(); g.moveTo(35, 44); g.lineTo(32, 28); g.moveTo(38.4, 44); g.lineTo(37.6, 27); g.stroke();
   triF(g, 32, 28, 28.6, 21.6, 35.2, 24, '#e8e4da');
   triF(g, 37.6, 27, 34.6, 20.4, 40.6, 23.2, '#e8e4da');
   g.save(); g.translate(33, 57); g.rotate(0.1); fillRR(g, -4.5, -13, 9, 27, 4, '#5d4020'); fillRR(g, -4.5, -13, 9, 6, 3, '#4a3319'); g.restore();
-  fillRR(g, 44, 47, 13, 20, 4, '#5d8266');
+  fillRR(g, 44, 47, 13, 20, 4, '#f6f4ec');
   /* スカーフ：首元から後ろ（左）へ流れる */
   fillRR(g, 40, 40, 20, 7, 3.5, '#a33327');
   triF(g, 41, 44, 29.5, 52, 42, 52.5, '#a33327');
   /* 前腕を伸ばして弓を前方（右）に構える */
-  fillRR(g, 55, 55, 13, 9, 4, '#4a6b52');
+  fillRR(g, 55, 55, 13, 9, 4, '#eceade');
   g.strokeStyle = '#5d4020'; g.lineWidth = 4.4; g.lineCap = 'round';
   g.beginPath(); g.moveTo(71, 29); g.quadraticCurveTo(88, 62, 71, 95); g.stroke();
   g.strokeStyle = 'rgba(240,240,230,.85)'; g.lineWidth = 1.5;
   g.beginPath(); g.moveTo(71, 29); g.lineTo(71, 95); g.stroke();
   circF(g, 69, 60, 4.6, '#c9a184');
   /* フードの横顔：顔は前下に少しだけ覗く */
-  triF(g, 37, 23, 45, 9.5, 52, 21, '#2f4a38');
-  circF(g, 48, 31, 12, '#2f4a38');
+  triF(g, 37, 23, 45, 9.5, 52, 21, '#e3e0d3');
+  circF(g, 48, 31, 12, '#e3e0d3');
   ellF(g, 53.5, 35, 5, 6.5, '#c9a184');
   ellF(g, 55, 33.5, 1.4, 1.9, '#241d16');
-  g.strokeStyle = '#5d8266'; g.lineWidth = 2; g.lineCap = 'round';
+  g.strokeStyle = '#c9c6b8'; g.lineWidth = 2; g.lineCap = 'round';
   g.beginPath(); g.moveTo(58, 22); g.quadraticCurveTo(61, 31, 58.5, 40); g.stroke();
   return c;
 }
 function makePlantSprite(){
-  /* 薬草：丸い葉と花 */
+  /* 薬草（装飾）：丸い葉と花。撤廃前のスプライトそのまま */
   var c = mkCanvas(128, 128), g = ctx2(c); g.scale(2, 2);
   g.strokeStyle = '#3f7a3a'; g.lineWidth = 3.2; g.lineCap = 'round';
   for (var i = 0; i < 6; i++){
@@ -1823,20 +1890,34 @@ function makePersonSprite(kind){
   return c;
 }
 function makeCivilianSprite(variant){
-  /* 住民（モブ）：本編のフラット絵柄。服の色と髪型のバリエーション6種。
+  /* 住民（モブ）：全員リベルタードのゲリラという扱いで、服装はボーダーシャツ
+     （横縞のシャツ）に統一する。地色は全員共通の薄いグレーで、縞色と
+     髪型の組み合わせで6種のバリエーションを持たせる。行動・仕様は
+     従来の住民のまま変えない。
      人型の土台（personBase）は兵士・村人と共通で、色と頭部だけ差し替える */
   var pals = [
-    { coat: '#c2571f', leg: '#3d4a5c', hair: 'cap',   hairCol: '#2e6f6a' },
-    { coat: '#2e6f6a', leg: '#6d5133', hair: 'bun',   hairCol: '#2b2118' },
-    { coat: '#e0d3ae', leg: '#7a3b2e', hair: 'short', hairCol: '#4a3220' },
-    { coat: '#5d8266', leg: '#3d3630', hair: 'hat',   hairCol: '#d9b45c' },
-    { coat: '#c26a8a', leg: '#44506b', hair: 'long',  hairCol: '#1f1a14' },
-    { coat: '#3f6ea8', leg: '#8c7a52', hair: 'bald',  hairCol: '#5a4632' }
+    { base: '#b8b8b8', stripe: '#20456e', leg: '#3d4a5c', hair: 'cap',   hairCol: '#2e6f6a' },
+    { base: '#b8b8b8', stripe: '#b3352c', leg: '#6d5133', hair: 'bun',   hairCol: '#2b2118' },
+    { base: '#b8b8b8', stripe: '#1f7a6d', leg: '#7a3b2e', hair: 'short', hairCol: '#4a3220' },
+    { base: '#b8b8b8', stripe: '#274b73', leg: '#3d3630', hair: 'hat',   hairCol: '#d9b45c' },
+    { base: '#b8b8b8', stripe: '#2e7d46', leg: '#44506b', hair: 'long',  hairCol: '#1f1a14' },
+    { base: '#b8b8b8', stripe: '#8c2f3e', leg: '#8c7a52', hair: 'bald',  hairCol: '#5a4632' }
   ];
   var p = pals[variant % pals.length];
   var c = mkCanvas(192, 256), g = ctx2(c); g.scale(2, 2);
-  personBase(g, { leg: p.leg, boot: '#2b2622', coat: p.coat, belt: null });
-  fillRR(g, 30, 60, 36, 8, 4, 'rgba(0,0,0,.16)');
+  personBase(g, { leg: p.leg, boot: '#2b2622', coat: p.base, belt: null });
+  /* ボーダー（横縞）：胴と両袖に、同じ高さで揃えた横縞をクリップして描く。
+     縞の間隔・太さは全員共通で、色だけがバリエーションになる */
+  function borderClip(x, y, w, h, r){
+    g.save(); rrPath(g, x, y, w, h, r); g.clip();
+    g.fillStyle = p.stripe;
+    for (var sy = 49; sy < 97; sy += 11) g.fillRect(x, sy, w, 5.5);
+    g.restore();
+  }
+  borderClip(29, 42, 38, 55, 9);   /* 胴 */
+  borderClip(17, 47, 13, 36, 6);   /* 左袖 */
+  borderClip(66, 47, 13, 36, 6);   /* 右袖 */
+  fillRR(g, 41, 42, 14, 5, 2.5, p.stripe); /* 襟元の帯 */
   if (p.hair === 'cap'){
     g.fillStyle = p.hairCol; g.beginPath(); g.arc(48, 29, 12.4, Math.PI, 0);
     g.quadraticCurveTo(59, 32, 48, 30.4); g.quadraticCurveTo(37, 32, 35.6, 29); g.closePath(); g.fill();
@@ -2430,6 +2511,96 @@ function makeTowerTropicSprite(){
   circF(g, 64, 19, 4.2, '#e5482e'); circF(g, 62.6, 17.6, 1.5, 'rgba(255,255,255,.6)');
   return c;
 }
+function makeAASiteSprite(){
+  /* 対空砲サイト（旧・鐘の塔の置き換え）：レーダーの皿＋二連装の対空砲＋土嚢の基台。
+     大きさ・遮蔽・当たり判定は従来の塔と共通で、見た目だけ軍用サイトに差し替える */
+  var c = mkCanvas(256, 512), g = ctx2(c); g.scale(2, 2);
+  ellF(g, 64, 250, 62, 7, 'rgba(0,0,0,.22)');
+  /* 土嚢の基台 */
+  g.fillStyle = '#a68d5f';
+  g.beginPath(); g.moveTo(8, 256); g.quadraticCurveTo(10, 228, 26, 222); g.lineTo(102, 222); g.quadraticCurveTo(118, 228, 120, 256); g.closePath(); g.fill();
+  for (var bx = 17; bx <= 106; bx += 15){
+    ellF(g, bx, 231, 8.5, 5.5, '#bfa26e'); ellF(g, bx + 6, 241, 8.5, 5.5, '#b39b6d'); ellF(g, bx, 250, 8.5, 5, '#a68d5f');
+  }
+  /* 弾薬箱（オリーブドラブ） */
+  fillRR(g, 7, 196, 26, 24, 3, '#5c6636');
+  fillRR(g, 7, 204, 26, 4, 2, '#48512a');
+  fillRR(g, 96, 202, 24, 18, 3, '#66713c');
+  fillRR(g, 96, 209, 24, 4, 2, '#48512a');
+  /* レーダーマスト（右奥）：脚台＋ポール＋皿＋警告灯 */
+  fillRR(g, 88, 212, 30, 9, 3, '#3c4043');
+  fillRR(g, 100, 84, 5, 132, 2, '#4a4f52');
+  fillRR(g, 101, 56, 4, 18, 2, '#4a4f52');
+  g.save(); g.translate(103, 60); g.rotate(-0.35);
+  g.fillStyle = '#c9ced1'; g.beginPath(); g.ellipse(0, 0, 27, 10, 0, 0, 7); g.fill();
+  g.fillStyle = '#9aa1a5'; g.beginPath(); g.ellipse(0, -1.5, 21, 7, 0, 0, 7); g.fill();
+  g.restore();
+  circF(g, 103, 42, 3.6, '#e5482e'); circF(g, 101.8, 40.8, 1.3, 'rgba(255,255,255,.65)');
+  /* 対空砲：台座＋旋回部＋防盾＋二連装の砲身（少し開いて上向き） */
+  fillRR(g, 42, 208, 42, 16, 4, '#3c4043');
+  fillRR(g, 55, 188, 18, 24, 3, '#4a4f52');
+  g.fillStyle = '#596052';
+  g.beginPath(); g.moveTo(33, 198); g.lineTo(39, 158); g.quadraticCurveTo(64, 149, 89, 158); g.lineTo(95, 198); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(0,0,0,.18)';
+  g.beginPath(); g.moveTo(64, 152); g.quadraticCurveTo(89, 158, 95, 198); g.lineTo(64, 198); g.closePath(); g.fill();
+  g.strokeStyle = '#2b2f33'; g.lineWidth = 7; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(58, 168); g.lineTo(43, 94); g.stroke();
+  g.beginPath(); g.moveTo(70, 168); g.lineTo(85, 94); g.stroke();
+  g.strokeStyle = '#4a5054'; g.lineWidth = 3.2;
+  g.beginPath(); g.moveTo(58, 168); g.lineTo(43, 94); g.stroke();
+  g.beginPath(); g.moveTo(70, 168); g.lineTo(85, 94); g.stroke();
+  circF(g, 43, 92, 5, '#1e2124'); circF(g, 85, 92, 5, '#1e2124');
+  circF(g, 43, 92, 2.2, '#0c0e10'); circF(g, 85, 92, 2.2, '#0c0e10');
+  /* 大統領軍の赤い小旗 */
+  fillRR(g, 13, 118, 3, 62, 1.5, '#4a4f52');
+  g.fillStyle = '#c23a2e';
+  g.beginPath(); g.moveTo(16, 120); g.lineTo(38, 126); g.lineTo(16, 134); g.closePath(); g.fill();
+  return c;
+}
+function makeAASiteWreckSprite(){
+  /* 破壊後の対空砲サイト：折れたマスト、垂れた砲身、焦げ跡。制圧済みの見た目専用 */
+  var c = mkCanvas(256, 512), g = ctx2(c); g.scale(2, 2);
+  ellF(g, 64, 250, 62, 7, 'rgba(0,0,0,.3)');
+  /* 崩れた土嚢（灰色寄りに沈む） */
+  g.fillStyle = '#8a7a58';
+  g.beginPath(); g.moveTo(8, 256); g.quadraticCurveTo(12, 236, 28, 231); g.lineTo(100, 231); g.quadraticCurveTo(116, 236, 120, 256); g.closePath(); g.fill();
+  for (var bx = 17; bx <= 106; bx += 15){
+    ellF(g, bx, 239, 8.5, 5, '#97835f'); ellF(g, bx + 6, 248, 8.5, 4.6, '#877552');
+  }
+  ellF(g, 40, 240, 20, 8, 'rgba(20,16,12,.4)'); ellF(g, 92, 246, 16, 6, 'rgba(20,16,12,.35)');
+  /* 焼けた弾薬箱 */
+  fillRR(g, 7, 202, 26, 18, 3, '#3f4433');
+  fillRR(g, 96, 206, 24, 14, 3, '#454a36');
+  /* 折れたレーダーマスト：途中で折れて皿が垂れる */
+  fillRR(g, 88, 216, 30, 9, 3, '#33373a');
+  fillRR(g, 100, 128, 5, 92, 2, '#3c4043');
+  g.strokeStyle = '#3c4043'; g.lineWidth = 5; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(102, 130); g.lineTo(116, 158); g.stroke();
+  g.save(); g.translate(118, 168); g.rotate(0.85);
+  g.fillStyle = '#8f9599'; g.beginPath(); g.ellipse(0, 0, 25, 9, 0, 0, 7); g.fill();
+  g.fillStyle = '#6d7276'; g.beginPath(); g.ellipse(0, -1, 19, 6, 0, 0, 7); g.fill();
+  g.restore();
+  g.strokeStyle = 'rgba(30,30,30,.6)'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(104, 160); g.lineTo(128, 176); g.stroke();
+  circF(g, 103, 118, 3.4, '#5a3a30');
+  /* 対空砲の残骸：防盾は焦げ、砲身は1本垂れて1本折れる */
+  fillRR(g, 42, 212, 42, 14, 4, '#33373a');
+  fillRR(g, 55, 194, 18, 22, 3, '#3c4043');
+  g.fillStyle = '#454a40';
+  g.beginPath(); g.moveTo(33, 202); g.lineTo(39, 166); g.quadraticCurveTo(64, 157, 89, 166); g.lineTo(95, 202); g.closePath(); g.fill();
+  ellF(g, 58, 182, 17, 13, 'rgba(15,12,10,.45)'); ellF(g, 82, 190, 10, 8, 'rgba(15,12,10,.4)');
+  g.strokeStyle = '#222527'; g.lineWidth = 7; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(58, 176); g.lineTo(38, 226); g.stroke();   /* 垂れた砲身 */
+  g.beginPath(); g.moveTo(70, 176); g.lineTo(80, 128); g.stroke();   /* 折れた砲身（短く） */
+  circF(g, 81, 126, 4.6, '#17191c');
+  /* 破れた旗（小さく垂れる） */
+  fillRR(g, 13, 128, 3, 52, 1.5, '#3c4043');
+  g.fillStyle = '#8c2f23';
+  g.beginPath(); g.moveTo(16, 130); g.lineTo(30, 134); g.lineTo(16, 142); g.closePath(); g.fill();
+  /* 煙の染み */
+  ellF(g, 64, 120, 26, 40, 'rgba(60,60,60,.16)'); ellF(g, 70, 84, 18, 26, 'rgba(60,60,60,.12)');
+  return c;
+}
 function makeLagoonSprite(){
   /* 浅瀬／ラグーン（旧・凍った湖の南国版）：砂の縁＋ターコイズの浅い水。平たく、歩ける浅瀬に見えるようにする。通行は従来通り妨げない */
   var c = mkCanvas(256, 96), g = ctx2(c); g.scale(2, 2);
@@ -2487,7 +2658,7 @@ var sprTree = makeTreeSprite(), sprCrate = makeCrateSprite(false), sprCrateSuppl
     sprPost = makePostSprite(), sprTower = makeTowerSprite(), sprAlarm = makeAlarmSprite(),
     sprSoldier = makeSoldierSprite('normal'), sprHeavy = makeSoldierSprite('heavy'), sprCorpse = makeSoldierSprite('dead'),
     sprWolf = makeWolfSprite(false), sprWolfDead = makeWolfSprite(true),
-    sprYak = makeYakSprite(false), sprYakDead = makeYakSprite(true),
+    sprCar = makeCarSprite(false), sprCarDead = makeCarSprite(true),
     sprHunter = makeHunterSprite(), sprPlant = makePlantSprite(), sprUsb = makeUsbSprite(),
     sprSoldierB = makeSoldierBackSprite('normal'), sprSoldierS = makeSoldierSideSprite('normal'),
     sprHeavyB = makeSoldierBackSprite('heavy'), sprHeavyS = makeSoldierSideSprite('heavy'),
@@ -2503,7 +2674,8 @@ var sprTree = makeTreeSprite(), sprCrate = makeCrateSprite(false), sprCrateSuppl
     sprRock = makeRockSprite(), sprSnowMound = makeSnowMoundSprite(),
     sprPalm = makePalmSprite(), sprBanner = makeBannerSprite(), sprGate = makeGateSprite(), sprBushTropic = makeBushTropicSprite(),
     sprRockTropic = makeRockTropicSprite(), sprTowerTropic = makeTowerTropicSprite(),
-    sprLagoon = makeLagoonSprite(), sprSandMound = makeSandMoundSprite(), sprBeach = makeBeachSprite();
+    sprLagoon = makeLagoonSprite(), sprSandMound = makeSandMoundSprite(), sprBeach = makeBeachSprite(),
+    sprAASite = makeAASiteSprite(), sprAAWreck = makeAASiteWreckSprite();
 var sprCivilians = [];
 for (var cvi = 0; cvi < 6; cvi++) sprCivilians.push(makeCivilianSprite(cvi));
 /* 敵兵の向き別スプライト表と選択ロジック。
@@ -2573,10 +2745,10 @@ function setVolume(v){
   if (masterGain) masterGain.gain.setTargetAtTime(v, AC.currentTime, 0.1);
 }
 var broadcastLines = [
-  '― 島内放送：「……秩序こそ、島の……」',
-  '― 島内放送：「……将軍の言葉に……」',
-  '― 島内放送：「……不審者を見かけたら……」',
-  '― 島内放送：「……放送は真実のみを……」'
+  '― 島内放送：「国民よ、秩序こそがこの島を救う。エル・プレシデンテを信じなさい……」',
+  '― 島内放送：「私の言葉こそが真実だ。疑う者は、島の敵である……」',
+  '― 島内放送：「反逆者を見かけたら、直ちに通報を。沈黙もまた罪である……」',
+  '― 島内放送：「この島は私のものだ。昨日も、今日も、明日も……」'
 ];
 function scheduleBroadcast(){
   if (broadcastTimer) clearTimeout(broadcastTimer);
@@ -2882,7 +3054,7 @@ function writeSave(){
       craftAmmo: prog.craftAmmo,
       craftMed: prog.craftMed,
       hides: prog.hides,
-      karma: prog.karma, herbs: prog.herbs,
+      karma: prog.karma, /* 薬草（herbs）は撤廃済み：旧セーブの herbs 項目は読み捨てる（書きもしない） */
       postersPeeled: postersPeeled,
       xp: prog.xp, sp: prog.sp, pointsEarned: prog.pointsEarned,
       skillsTiger: prog.skills.tiger, skillsEle: prog.skills.elephant,
@@ -2894,6 +3066,7 @@ function writeSave(){
       waypoint: waypoint ? waypoint.key : null,
       cleared: gameCleared,
       amigoId: amigoId,
+      weapon: player ? WEAPONS[player.weapon].id : 'ar', /* 選択中の武器（素手 'bare' を含む）。旧セーブには無い項目で、無い場合は従来どおりAR開始 */
       gateOpen: !!liberated['D'],
       ammo: player ? { pis: player.pistolAmmo, ar: player.arAmmo, sg: player.shells, sn: player.sniperAmmo, arw: player.arrows } : null
     }));
@@ -2912,7 +3085,7 @@ var SKILLS = {
   tiger: [
     { name: '虎の牙', desc: 'テイクダウンできる距離が広がる（1.45→2.15）' },
     { name: '連射改修', desc: '銃（ピストル／AR／ショットガン／スナイパー）の連射間隔が短くなる' },
-    { name: '速引き', desc: '弓のチャージが速くなる' },
+    { name: '急速チャージ', desc: 'スプレーモの再使用時間が短くなる（60秒→45秒）' },
     { name: '鷹の目', desc: '狙っている間、命中判定が広がる（ブレ減少）' },
     { name: '弱点射撃', desc: '与えるダメージが+30%になる' },
     { name: '虎の極み', desc: 'テイクダウン成功で体力が20回復する' }
@@ -2927,13 +3100,12 @@ var SKILLS = {
   ]
 };
 function emptySkills(){ return { tiger: [false,false,false,false,false,false], elephant: [false,false,false,false,false,false] }; }
-function defaultOwned(){ return { pistol: true, ar: true, shotgun: false, sniper: false, bow: true }; }
-var prog = { hides: 0, craftAmmo: 0, craftMed: 0, xp: 0, sp: 0, pointsEarned: 0, skills: emptySkills(), karma: 0, herbs: 0, owned: defaultOwned() };
+function defaultOwned(){ return { pistol: true, ar: true, shotgun: false, sniper: false, bow: true, bare: true }; }
+var prog = { hides: 0, craftAmmo: 0, craftMed: 0, xp: 0, sp: 0, pointsEarned: 0, skills: emptySkills(), karma: 0, owned: defaultOwned() };
 function craftCostFor(level){
   var red = (prog.karma >= 1 ? 1 : 0) + (prog.karma >= 4 ? 1 : 0);
   return Math.max(1, CRAFT_COSTS[level] - red);
 }
-function syrCap(){ return 2 + (prog.karma >= 3 ? 1 : 0); }
 function gainKarma(){
   if (prog.karma >= 6){ showMsg('カルマは最大だ（Lv6）', 1.6); return; }
   prog.karma++;
@@ -2960,7 +3132,7 @@ var alarmUsedOutposts = {};
 var clearShown = false, clear2Shown = false;
 var dmgFlash = 0, muzzle = 0, msgTimer = 0, emptyMsgCd = 0;
 var cameraMode = false, markProgress = 0, markTargetRef = null, markTargetKind = null;
-var baits = [], activeEvent = null, eventTimer = 60, huntT = 0, baitCd = 0;
+var baits = [], activeEvent = null, eventTimer = 60, baitCd = 0;
 /* ---------------- 投擲（石ころ／手榴弾／火炎瓶／肉） ----------------
    選択式の投擲枠。石ころは無制限、手榴弾・火炎瓶は上限つきでセーブ対象。
    爆発・炎上でも画面シェイクと強い閃光は入れない（酔い対策）。 */
@@ -2973,6 +3145,16 @@ var THROW_DEFS = [
 var GRENADE_CAP = 3, MOLOTOV_CAP = 3;
 var throwSel = 0;                 /* 選択中の投擲物（セーブしない） */
 var throwCd = 0;
+/* ---------------- スプレーモ（特殊装備・EMP波動型） ----------------
+   弓の後継の常時携帯装備。弾薬なし・クールダウン制（クールダウンはセーブしない）。
+   効果は状態と演出だけ：ダメージは一切与えない */
+var SUPREMO_NAME = 'スプレーモ「エル・プルソ」';
+var SUPREMO_RADIUS = 6.5;         /* EMP波動の届く半径（敵・警報とも同じ） */
+var SUPREMO_STUN = 3.0;           /* 敵の転倒時間（秒） */
+var SUPREMO_ALARM_OFF = 20;       /* 警報の無効化時間（秒） */
+var supremoCd = 0;                /* 再使用までの残り秒 */
+var empFx = [];                   /* EMP波動の見た目だけ {x,y,t} */
+function supremoCdMax(){ return hasSkill('tiger', 2) ? 45 : 60; }  /* スキル「急速チャージ」（旧・速引き）で短縮 */
 var projectiles = [];             /* 飛行中 {x,y,z,vx,vy,vz,type} */
 var pendExplosions = [];          /* 着弾後の手榴弾 {x,y,t} */
 var fires = [];                   /* 火炎瓶の炎 {x,y,t,tick} */
@@ -3163,7 +3345,7 @@ function storyObjectiveTarget(){
   if (!liberated['D']){
     var d = outpostById('D');
     if (!d) return null;
-    return { x: d.cx, y: d.cy, name: '要塞' };
+    return { x: d.cx, y: d.cy, name: 'ラ・フォルタレサ' };
   }
   return { x: TRANSMITTER.x, y: TRANSMITTER.y, name: '放送本部' };
 }
@@ -3290,12 +3472,12 @@ var ENEMY_DEFS = [
   { outpost: 'J', x: 44.5, y: 5.5,  wp: null, sentry: true, face: 0, weak: true },
   { outpost: 'J', x: 30.5, y: 4.5,  wp: [[30.5, 4.5], [30.5, 8.5]], sentry: false, weak: true }
 ];
-/* 島の動物：野犬（群れ・素早い）／スイギュウ（大型・普段は大人しい）／ジャガー（単独・快速） */
+/* 島の動物ほか：野犬（群れ・素早い）／車（大型・普段は止まっている。旧スイギュウ枠）／ジャガー（単独・快速） */
 var ANIMAL_DEFS = [
   { kind: 'wolf', x: 10.5, y: 6.5 }, { kind: 'wolf', x: 11.5, y: 7.5 }, { kind: 'wolf', x: 9.5, y: 7.5 },
   { kind: 'wolf', x: 26.5, y: 18.5 }, { kind: 'wolf', x: 27.5, y: 19.5 },
   { kind: 'yak', x: 20.5, y: 24.5 }, { kind: 'yak', x: 38.5, y: 15.5 }, { kind: 'yak', x: 8.5, y: 24.5 },
-  /* エリア2の動物：ジャガー（単独・快速・皮2・XP高め）＋野犬とスイギュウ */
+  /* エリア2の動物：ジャガー（単独・快速・皮2・XP高め）＋野犬と車 */
   { kind: 'leopard', x: 8.5, y: 14.5, a2: true }, { kind: 'leopard', x: 44.5, y: 18.5, a2: true }, { kind: 'leopard', x: 27.5, y: 12.5, a2: true },
   { kind: 'wolf', x: 20.5, y: 26.5, a2: true }, { kind: 'wolf', x: 21.5, y: 25.5, a2: true }, { kind: 'wolf', x: 35.5, y: 27.5, a2: true },
   { kind: 'yak', x: 14.5, y: 4.5, a2: true }, { kind: 'yak', x: 48.5, y: 6.5, a2: true }
@@ -3306,8 +3488,9 @@ ENEMY_DEFS.forEach(function(d){ if (d.outpost && 'ABCD'.indexOf(d.outpost) >= 0)
 ENEMY_DEFS.forEach(function(d){ if (d.outpost && 'EFGHI'.indexOf(d.outpost) >= 0){ d.y += A2_SHIFT; if (d.wp) d.wp.forEach(function(w){ w[1] += A2_SHIFT; }); } });
 ANIMAL_DEFS.forEach(function(d){ if (d.a2) d.y += A2_SHIFT; else d.y += AREA_SHIFT; });
 
-/* ---------------- 住民（モブ）25人 ----------------
-   島に生活感を出すための住民。村や集落（拠点Bの山の村／拠点Eの海辺の村）に多め、
+/* ---------------- 住民（モブ）25人 ― 全員リベルタードのゲリラ ----------------
+   見た目は全員ボーダーシャツに統一したリベルタードのゲリラとして扱うが、
+   仕様は従来の住民のまま（下記参照）。島に生活感を出すための住民。村や集落（拠点Bの山の村／拠点Eの海辺の村）に多め、
    道や拠点の外周・野原にまばらに配置する。座標は動物と同じ流儀
    （エリア1は素の座標→AREA_SHIFT、エリア2は a2:true→A2_SHIFT）。
    住民は専用の配列（civilians）だけで管理し、敵・動物・アミーゴのどの配列にも入れない：
@@ -3353,7 +3536,6 @@ CIVILIAN_DEFS.forEach(function(d){ if (d.a2) d.y += A2_SHIFT; else d.y += AREA_S
   function both(x, y){ rr(x, y); rb(x, y); }
   ENEMY_DEFS.forEach(function(d){ rr(d.x, d.y); if (d.wp) d.wp.forEach(function(w){ rr(w[0], w[1]); }); });
   ANIMAL_DEFS.forEach(function(d){ rr(d.x, d.y); });
-  PLANT_DEFS.forEach(function(p){ both(p.x, p.y); });
   POSTER_DEFS.forEach(function(p){ both(p.x, p.y); });
   OUTPOSTS.forEach(function(o){ both(o.cx, o.cy); both(o.travelX, o.travelY); });
   TOWERS.forEach(function(t){ rr(t.x, t.y); both(t.travelX, t.travelY); });
@@ -3422,7 +3604,7 @@ function makeEnemy(def){
     alive: true, fled: false, awareness: 0, alert: false,
     outpost: def.outpost || null,
     wp: def.wp, wpIdx: 0, sentry: !!def.sentry,
-    marked: false, holdT: 0,
+    marked: false, holdT: 0, stunT: 0,
     state: 'patrol', targetX: 0, targetY: 0, waitT: 0,
     fireCd: 1 + Math.random(), windup: 0, loseT: 0,
     goingAlarm: null, alarmTouchT: 0, animalFoe: null, scanPhase: Math.random() * 6,
@@ -3458,17 +3640,17 @@ function spawnWorldEnemies(){
     enemies.push(makeEnemy(def));
   });
   alarms = ALARM_DEFS.map(function(d){
-    return { x: d.x, y: d.y, cx: d.cx, cy: d.cy, hp: 30, active: !(gameCleared && d.outpost === 'J'), used: false, outpost: d.outpost, marked: false };
+    return { x: d.x, y: d.y, cx: d.cx, cy: d.cy, hp: 30, active: !(gameCleared && d.outpost === 'J'), used: false, disabledT: 0, outpost: d.outpost, marked: false };
   });
 }
 function resetGame(continued){
   liberated = {};
   gameCleared = false;
-  prog = { hides: 0, craftAmmo: 0, craftMed: 0, xp: 0, sp: 0, pointsEarned: 0, skills: emptySkills(), karma: 0, herbs: 0, owned: defaultOwned() };
+  prog = { hides: 0, craftAmmo: 0, craftMed: 0, xp: 0, sp: 0, pointsEarned: 0, skills: emptySkills(), karma: 0, owned: defaultOwned() };
   postersPeeled = {};
   waypoint = null; /* 地図の目的地。続き読み込みでセーブ値があれば下で復元される */
   amigoId = 'sol'; /* 旧セーブに選択が無ければソル。下の続き読み込みで上書きされる */
-  var savedGrenades = GRENADE_CAP, savedMolotovs = MOLOTOV_CAP, savedAmmo = null;
+  var savedGrenades = GRENADE_CAP, savedMolotovs = MOLOTOV_CAP, savedAmmo = null, savedWeaponId = null;
   TOWERS.forEach(function(t){ t.stopped = false; });
   if (continued){
     var sv = loadSave();
@@ -3485,7 +3667,7 @@ function resetGame(continued){
       prog.craftMed = Math.min(2, sv.craftMed | 0);
       prog.xp = sv.xp | 0; prog.sp = sv.sp | 0; prog.pointsEarned = sv.pointsEarned | 0;
       prog.karma = Math.min(6, sv.karma | 0);
-      prog.herbs = sv.herbs | 0;
+      /* 旧セーブの herbs（薬草所持数）は撤廃済みのため読み捨てる */
       if (typeof sv.grenades === 'number') savedGrenades = Math.max(0, Math.min(GRENADE_CAP, sv.grenades | 0));
       if (typeof sv.molotovs === 'number') savedMolotovs = Math.max(0, Math.min(MOLOTOV_CAP, sv.molotovs | 0));
       if (sv.postersPeeled && typeof sv.postersPeeled === 'object') postersPeeled = sv.postersPeeled;
@@ -3493,6 +3675,7 @@ function resetGame(continued){
         Object.keys(prog.owned).forEach(function(k){ if (typeof sv.owned[k] === 'boolean') prog.owned[k] = sv.owned[k]; });
       }
       if (sv.ammo && typeof sv.ammo === 'object') savedAmmo = sv.ammo;
+      if (typeof sv.weapon === 'string') savedWeaponId = sv.weapon; /* 選択中の武器（素手含む）。旧セーブには無いので、その場合は null のまま＝従来どおり */
       if (Array.isArray(sv.skillsTiger)) sv.skillsTiger.forEach(function(v, i){ if (i < 6) prog.skills.tiger[i] = !!v; });
       if (Array.isArray(sv.skillsEle)) sv.skillsEle.forEach(function(v, i){ if (i < 6) prog.skills.elephant[i] = !!v; });
       (sv.towersStopped || []).forEach(function(id){
@@ -3506,7 +3689,7 @@ function resetGame(continued){
     fireCd: 0, bowCharge: -1, dead: false,
     pistolAmmo: ammoCaps().pis, arAmmo: ammoCaps().ar, shells: ammoCaps().sg, sniperAmmo: ammoCaps().sn,
     arrows: ammoCaps().arw, medkits: medCap(),
-    meat: 1, syrHunt: 0, syrHeal: 0,
+    meat: 1,
     grenades: savedGrenades, molotovs: savedMolotovs
   };
   if (savedAmmo){
@@ -3516,6 +3699,10 @@ function resetGame(continued){
     if (typeof savedAmmo.sg === 'number') player.shells = Math.max(0, Math.min(caps0.sg, savedAmmo.sg | 0));
     if (typeof savedAmmo.sn === 'number') player.sniperAmmo = Math.max(0, Math.min(caps0.sn, savedAmmo.sn | 0));
     if (typeof savedAmmo.arw === 'number') player.arrows = Math.max(0, Math.min(caps0.arw, savedAmmo.arw | 0));
+  }
+  if (savedWeaponId){
+    var swi = weaponIndexById(savedWeaponId);
+    if (swi >= 0 && !WEAPONS[swi].retired) player.weapon = swi; /* セーブ時の選択（素手を含む）を復元 */
   }
   if (!prog.owned[WEAPONS[player.weapon].id]) player.weapon = 1;
   syncGate();
@@ -3528,13 +3715,12 @@ function resetGame(continued){
   boars = BOAR_HOMES.map(makeBoar);
   civilians = CIVILIAN_DEFS.map(makeCivilian); /* 住民はセーブ対象外：毎回定位置に再配置（アミーゴと同じ扱い） */
   amigo = (amigoId === 'none') ? null : makeAmigo(); if (amigo) placeAmigoAtPlayer(); /* アミーゴのHP等の状態はセーブせず常に満タンでプレイヤーのそばから開始。選択（amigoId）だけセーブ対象。「なし」選択時は amigo=null（同行しない） */
-  plants = PLANT_DEFS.map(function(p){ return { x: p.x, y: p.y, active: true, respawnT: 0 }; });
   baits = [];
   projectiles = []; pendExplosions = []; fires = []; explosionFx = [];
   throwSel = 0; throwCd = 0;
+  supremoCd = 0; empFx = [];
   activeEvent = null;
   eventTimer = 40 + Math.random() * 30;
-  huntT = 0;
   stats = { kills: 0, takedowns: 0, shots: 0, boars: 0 };
   if (typeof endingTimers !== 'undefined'){ endingTimers.forEach(clearTimeout); endingTimers = []; }
   revealed = {};
@@ -3693,9 +3879,8 @@ document.addEventListener('keydown', function(e){
     if (e.code === 'KeyH' && !e.repeat) useMedkit();
     if (e.code === 'KeyG' && !e.repeat) throwSelected();
     if (e.code === 'KeyV' && !e.repeat) cycleThrowable();
-    if (e.code === 'KeyT' && !e.repeat) useHuntSyringe();
-    if (e.code === 'KeyR' && !e.repeat) useHealSyringe();
     if (e.code === 'KeyC' && !e.repeat) toggleCamera();
+    if (e.code === 'Space' && !e.repeat){ e.preventDefault(); fireSupremo(); } /* Space：スプレーモ発動（Fは調べる／テイクダウン専用のため使わない） */
     if (cameraMode && e.code === 'KeyE' && !e.repeat) zoomIn();
     if (cameraMode && e.code === 'KeyQ' && !e.repeat) zoomOut();
     if (!cameraMode && player.weapon === 3 && aiming() && e.code === 'KeyE' && !e.repeat) setSniperZoom(sniperZoom + 1);
@@ -3848,7 +4033,9 @@ function updatePadDebug(gp){
     ' ／ Back（ポーズ）：' + (padBtn(gp, 8) ? '押下中' : '―') +
     ' ／ Start（クラフト）：' + (padBtn(gp, 9) ? '押下中' : '―') +
     ' ／ L3（ダッシュ）：' + (padBtn(gp, 10) ? '押下中' : '―') + (player && player.sprint ? '（ダッシュ中）' : '') +
-    ' ／ Y（注射：短押し回復／長押し狩猟）：' + (padBtn(gp, 3) ? '押下中' : '―') +
+    ' ／ 十字キー上（カメラ）：' + (padBtn(gp, 12) ? '押下中' : '―') +
+    ' ／ RB＋LB（スプレーモ）：' + (padBtn(gp, 5) && padBtn(gp, 4) ? '押下中' : '―') +
+    ' ／ Y（包帯）：' + (padBtn(gp, 3) ? '押下中' : '―') +
     ' ／ axes: ' + parts.join(' ');
 }
 
@@ -3880,6 +4067,12 @@ document.getElementById('tThrow').addEventListener('touchstart', function(e){
 document.getElementById('tThrow').addEventListener('mousedown', function(e){
   e.preventDefault(); if (game.state === 'play') throwSelected();
 });
+document.getElementById('tSupremo').addEventListener('touchstart', function(e){
+  e.preventDefault(); if (game.state === 'play') fireSupremo();
+}, { passive: false });
+document.getElementById('tSupremo').addEventListener('mousedown', function(e){
+  e.preventDefault(); if (game.state === 'play') fireSupremo();
+});
 document.getElementById('tSel').addEventListener('touchstart', function(e){
   e.preventDefault(); if (game.state === 'play') cycleThrowable();
 }, { passive: false });
@@ -3895,19 +4088,28 @@ document.getElementById('tCrouch').addEventListener('mousedown', function(e){
 
 /* ---------------- Weapons & items ---------------- */
 var WEAPONS = [
-  { id: 'pistol',  name: 'ピストル',         sub: '速射 ／ 音が小さめ',   ammoKey: 'pistolAmmo', capKey: 'pis', ammoLabel: 'ピストル弾' },
-  { id: 'ar',      name: 'アサルトライフル', sub: '連射 ／ 音が大きい',   ammoKey: 'arAmmo',     capKey: 'ar',  ammoLabel: '弾薬' },
-  { id: 'shotgun', name: 'ショットガン',     sub: '近距離で拡散 ／ 音が大きい', ammoKey: 'shells', capKey: 'sg',  ammoLabel: 'シェル' },
-  { id: 'sniper',  name: 'スナイパーライフル', sub: '超長射程・大威力 ／ 構えでズーム', ammoKey: 'sniperAmmo', capKey: 'sn', ammoLabel: 'スナイパー弾' },
-  { id: 'bow',     name: '弓',               sub: '静音 ／ 長押しで溜める', ammoKey: 'arrows',   capKey: 'arw', ammoLabel: '矢' }
+  { id: 'pistol',  name: 'ピストル「エル・ススーロ」',         sub: '消音（発砲音で気づかれない）／ 速射',   ammoKey: 'pistolAmmo', capKey: 'pis', ammoLabel: 'ピストル弾' },
+  { id: 'ar',      name: 'アサルトライフル「エル・ティグレ」', sub: '連射 ／ 音が大きい',   ammoKey: 'arAmmo',     capKey: 'ar',  ammoLabel: '弾薬' },
+  { id: 'shotgun', name: 'ショットガン「ラ・エスコバ」',     sub: '近距離で拡散 ／ 音が大きい', ammoKey: 'shells', capKey: 'sg',  ammoLabel: 'シェル' },
+  { id: 'sniper',  name: 'スナイパーライフル「エル・センテラ」', sub: '超長射程・大威力 ／ 構えでズーム', ammoKey: 'sniperAmmo', capKey: 'sn', ammoLabel: 'スナイパー弾' },
+  /* 弓は廃止（スプレーモに置き換え）。データ自体は旧セーブ互換のために残す：
+     owned.bow／矢の所持数・上限は従来どおり読み書きされ、壊れない。選択だけを禁止する */
+  { id: 'bow',     name: '弓',               sub: '廃止（スプレーモに置き換え）', ammoKey: 'arrows',   capKey: 'arw', ammoLabel: '矢', retired: true },
+  /* 素手（武器をしまう）：切り替えサイクルの輪の端に入る1段。専用キーはなく、十字キー左右／タッチの
+     切り替えを回すと武器の並びの端でたどり着く（数字キーの直接選択は従来どおり武器のみ）。
+     素手の間はビューモデルを描かず撃てない代わりに、敵の発見メーターが溜まりにくい（下の察知計算で補正）。
+     テイクダウン・スプレーモは素手でも従来どおり使える（それらの処理は武器を見ていない） */
+  { id: 'bare',    name: '素手',             sub: '武器をしまっている ― 撃てないが、敵に気づかれにくい', bare: true }
 ];
 function weaponIndexById(id){ for (var i = 0; i < WEAPONS.length; i++) if (WEAPONS[i].id === id) return i; return -1; }
 function setWeapon(i){
   if (!player || i < 0 || i >= WEAPONS.length) return;
+  if (WEAPONS[i].retired){ showMsg('弓は廃止された ― 代わりに特殊装備スプレーモ「エル・プルソ」を携帯している', 1.8); return; }
   if (!prog.owned[WEAPONS[i].id]){ showMsg(WEAPONS[i].name + 'はまだ入手していない', 1.4); return; }
   if (player.weapon === i) return;
   player.weapon = i; player.bowCharge = -1; sniperZoom = 0;
   updateHUDStatic();
+  writeSave(); /* 選択中の武器（素手を含む）をセーブし、続きから再開した時に復元する */
   sfxTone(700, 500, 0.06, 0.05, 'square');
 }
 function cycleWeapon(dir){
@@ -3915,7 +4117,7 @@ function cycleWeapon(dir){
   var i = player.weapon;
   for (var k = 0; k < WEAPONS.length; k++){
     i = (i + dir + WEAPONS.length) % WEAPONS.length;
-    if (prog.owned[WEAPONS[i].id]){ setWeapon(i); return; }
+    if (prog.owned[WEAPONS[i].id] && !WEAPONS[i].retired){ setWeapon(i); return; }
   }
 }
 function unlockWeapon(id){
@@ -3928,10 +4130,12 @@ function unlockWeapon(id){
 }
 function ammoText(){
   var w = WEAPONS[player.weapon];
+  if (w.bare) return '弾薬なし';
   return w.ammoLabel + ' ' + player[w.ammoKey] + ' / ' + ammoCaps()[w.capKey];
 }
 function weaponSubText(){
   var w = WEAPONS[player.weapon];
+  if (w.bare) return w.sub;
   var t = w.sub + '　／　' + ammoText();
   if (w.id === 'sniper' && aiming()) t += '　／　ズーム ' + (sniperZoom + 1) + '/4';
   return t;
@@ -3993,7 +4197,7 @@ function markLabel(kind, ref){
   if (kind === 'enemy') return ref.heavy ? '重装兵をマークした' : ref.hunter ? 'ハンターをマークした' : '兵士をマークした';
   if (kind === 'wolf') return '野犬をマークした';
   if (kind === 'leopard') return 'ジャガーをマークした';
-  if (kind === 'yak') return 'スイギュウをマークした';
+  if (kind === 'yak') return '車をマークした';
   if (kind === 'boar') return '動物をマークした';
   return '警報装置をマークした';
 }
@@ -4103,6 +4307,7 @@ function emptyClick(){
 }
 function fireGun(){
   var w = WEAPONS[player.weapon];
+  if (w.bare) return; /* 素手では撃てない（呼び出し側でも止めているが念のため） */
   if (player[w.ammoKey] <= 0){ player.fireCd = 0.25; emptyClick(); return; }
   player[w.ammoKey]--;
   muzzle = 0.06; stats.shots++;
@@ -4111,7 +4316,8 @@ function fireGun(){
   if (w.id === 'pistol'){
     player.fireCd = 0.24 * cdMul;
     sfxShot('pistol');
-    noiseAlert(6.5, 32);
+    /* 消音仕様：ピストルの発砲音では敵に気づかれない（弓の静音枠の後継）。
+       威力・連射・射程は従来どおり。当たった敵が警戒するのは従来と同じ */
     var h1 = findShotTarget(2, 14);
     if (h1) applyHit(h1.t, 20);
   } else if (w.id === 'ar'){
@@ -4211,7 +4417,9 @@ function damageBoar(b, dmg, src){
     if (meatGot) player.meat++;
     writeSave();
     sfxTone(500, 240, 0.2, 0.12, 'triangle');
-    showMsg((isYak ? 'スイギュウ' : isLeo ? 'ジャガー' : '野犬') + 'を倒した ― ' + (isYak ? 'スイギュウの皮' : isLeo ? 'ジャガーの皮' : '野犬の皮') + ' ×' + got + '（皮 合計 ' + prog.hides + '）' + (meatGot ? ' ＋肉 ×1（投擲枠のベイト用）' : ''), 2.2);
+    showMsg(isYak
+      ? '車を大破させた ― レザーシート（皮）×' + got + '（皮 合計 ' + prog.hides + '）' + (meatGot ? ' ＋荷台の肉 ×1（投擲枠のベイト用）' : '')
+      : (isLeo ? 'ジャガー' : '野犬') + 'を倒した ― ' + (isLeo ? 'ジャガーの皮' : '野犬の皮') + ' ×' + got + '（皮 合計 ' + prog.hides + '）' + (meatGot ? ' ＋肉 ×1（投擲枠のベイト用）' : ''), 2.2);
     checkEventProgress();
   } else {
     /* 撃ってきた相手に突進する（敵に撃たれたら敵へ、プレイヤーならプレイヤーへ）。
@@ -4264,7 +4472,7 @@ function makeAlert(en, byPlayer){
 function nearestActiveAlarm(en){
   var best = null, bd = 1e9;
   alarms.forEach(function(al){
-    if (!al.active || al.used) return;
+    if (!al.active || al.used || al.disabledT > 0) return;
     if (en.outpost && al.outpost !== en.outpost) return;
     var d = Math.hypot(al.x - en.x, al.y - en.y);
     if (d < bd){ bd = d; best = al; }
@@ -4272,7 +4480,7 @@ function nearestActiveAlarm(en){
   return best;
 }
 function triggerAlarm(al){
-  if (!al || al.used || !al.active) return;
+  if (!al || al.used || !al.active || al.disabledT > 0) return;   /* EMPで無効化中は鳴らせない */
   al.used = true; al.active = false;
   if (al.outpost){ alarmUsedOutposts[al.outpost] = true; detectedOutposts[al.outpost] = true; }
   sfxAlarmSiren();
@@ -4322,7 +4530,7 @@ function liberateOutpost(outpostId, how){
   /* 未発見解放ボーナス：その拠点で一度も発見されず（警報も鳴らさず）に解放したら +50XP */
   var stealthLib = !detectedOutposts[outpostId];
   if (stealthLib) gainXP(50);
-  if (isFort){ prog.hides += 3; showMsg('要塞解放の報酬 ― 皮 ×3', 2.6); }
+  if (isFort){ prog.hides += 3; showMsg('ラ・フォルタレサ解放の報酬 ― 皮 ×3', 2.6); }
   var o = outpostById(outpostId);
   enemies.forEach(function(e){
     if (e.outpost === outpostId && e.alive){ e.alive = false; e.fled = true; }
@@ -4336,7 +4544,7 @@ function liberateOutpost(outpostId, how){
     var gotShotgun = unlockWeapon('shotgun');
     setTimeout(function(){
       if (game.state !== 'play') return;
-      showMsg((gotShotgun ? '要塞の武器庫でショットガンを入手！ ' : '') + '北の関所が開いた ― エリア2（島の北部）へ進める', 3.6);
+      showMsg((gotShotgun ? 'ラ・フォルタレサの武器庫でショットガン「ラ・エスコバ」を入手！ ' : '') + '北の関所が開いた ― エリア2（島の北部）へ進める', 3.6);
       sfxJingle(true);
     }, 3400);
   }
@@ -4355,17 +4563,25 @@ function stopTower(t){
   t.stopped = true;
   gainXP(80);
   writeSave();
-  sfxTone(600, 60, 0.9, 0.16, 'sawtooth');
-  showMsg(t.name + 'を止めた ― 地図が開いた', 2.6);
+  /* 爆破の演出：爆発音＋サイトの位置で三段の爆発（見た目と音だけ。ダメージ判定は付けない。
+     画面シェイクと強い閃光は入れない＝酔い対策は従来どおり） */
+  sfxExplosion();
+  explosionFx.push({ x: t.x, y: t.y, t: 0, fire: false });
+  setTimeout(function(){ explosionFx.push({ x: t.x - 0.4, y: t.y + 0.3, t: 0, fire: true }); sfxExplosion(); }, 240);
+  setTimeout(function(){ explosionFx.push({ x: t.x + 0.4, y: t.y - 0.3, t: 0, fire: false }); sfxTone(90, 34, 0.8, 0.3, 'sine'); }, 520);
+  showMsg(t.name + 'を破壊 ― 空域が開けた', 2.8);
+  setTimeout(function(){
+    if (game.state === 'play') showMsg('ゲリラの情報網が広がった ― 周辺の地図が開いた', 2.4);
+  }, 3000);
   if ((t.id === 'T3' || t.id === 'T4') && unlockWeapon('sniper')){
     setTimeout(function(){
       if (game.state !== 'play') return;
-      showMsg('鐘の塔の武器庫でスナイパーライフルを入手！ 構え中はE／Q・ホイールでステップ式ズーム', 3.4);
+      showMsg('対空砲サイトの武器庫でスナイパーライフル「エル・センテラ」を入手！ 構え中はE／Q・ホイールでステップ式ズーム', 3.4);
       sfxJingle(true);
-    }, 2800);
+    }, 5800);
   }
   if (t.id === 'T1') liberateOutpost('A', 'tower');
-  if (!anyTowerActive()) showMsg('将軍の放送が島から消えた', 3);
+  if (!anyTowerActive()) showMsg('全対空砲サイトを破壊 ― 島の空はゲリラのものになった', 3);
 }
 
 /* ---------------- カルマイベント（ランダム小事件） ---------------- */
@@ -4458,20 +4674,12 @@ function checkEventProgress(){
   if (!eventHostilesAlive(activeEvent)) resolveEvent();
 }
 function updateEvents(dt){
-  /* 薬草の再出現 */
-  plants.forEach(function(p){
-    if (!p.active){
-      p.respawnT -= dt;
-      if (p.respawnT <= 0) p.active = true;
-    }
-  });
   /* ベイトの寿命 */
   for (var i = baits.length - 1; i >= 0; i--){
     baits[i].t -= dt;
     if (baits[i].t <= 0) baits.splice(i, 1);
   }
   if (baitCd > 0) baitCd -= dt;
-  if (huntT > 0) huntT -= dt;
   if (!activeEvent){
     eventTimer -= dt;
     if (eventTimer <= 0) spawnEvent();
@@ -4510,90 +4718,89 @@ function updateEvents(dt){
   }
 }
 
-/* ---------------- 注射とベイト ---------------- */
-function useHuntSyringe(){
-  if (game.state !== 'play' || player.dead) return;
-  if (huntT > 0){ showMsg('狩猟の注射はまだ効いている', 1.2); return; }
-  if (player.syrHunt <= 0){ showMsg('狩猟の注射がない（クラフト：Start／Escで薬草2から作れる）', 1.6); return; }
-  player.syrHunt--;
-  huntT = 25;
-  sfxTone(980, 1400, 0.2, 0.1, 'sine');
-  showMsg('狩猟の注射 ― 25秒間、敵と動物が壁越しでも見える', 2.2);
-  updateHUDStatic();
-}
-function useHealSyringe(){
-  if (game.state !== 'play' || player.dead) return;
-  if (player.hp >= maxHp()){ showMsg('体力は満タンだ', 1.2); return; }
-  if (player.syrHeal <= 0){ showMsg('回復の注射がない（クラフト：Start／Escで薬草1から作れる）', 1.6); return; }
-  player.syrHeal--;
-  player.hp = Math.min(maxHp(), player.hp + 70);
-  sfxTone(620, 940, 0.22, 0.11, 'sine');
-  showMsg('回復の注射 ― 体力が大きく回復した', 1.6);
-  updateHUDStatic();
-}
-/* ---------------- Yボタン：注射専用（短押し／長押し） ----------------
-   Y（buttons[3]）は注射専用に固定する（武器切替にはならない）。
-   武器切替は十字キー右（順送り）／左（逆順）と1〜5キーが担う。
-   ・短押し（離すまで0.4秒未満）：回復の注射を使う。
-     回復の注射が使えない場面（所持なし／体力満タン）で押しても何も起きない。
-   ・長押し（0.4秒以上保持した瞬間に発動）：狩猟の注射を使う。
-   LB（狩猟）／キーボード T・R も併用できる。L3はダッシュ専用で、回復の注射には使わない。 */
-var Y_LONG_PRESS = 0.4;
-var yBtnDown = false, yHoldTime = 0, yLongFired = false;
-function resetYBtn(){ yBtnDown = false; yHoldTime = 0; yLongFired = false; }
-function updateYSyringe(gp, dt){
-  if (!gp || game.state !== 'play' || !player || player.dead){ resetYBtn(); return; }
-  var down = padBtn(gp, 3);
-  if (down && !yBtnDown){
-    yBtnDown = true; yHoldTime = 0; yLongFired = false;
-  } else if (down && yBtnDown){
-    yHoldTime += dt;
-    if (!yLongFired && yHoldTime >= Y_LONG_PRESS){
-      yLongFired = true;
-      useHuntSyringe();
+/* ---------------- 注射は撤廃済み ----------------
+   回復は包帯（Yボタン／Hキー、useMedkit）のみ。狩猟の注射の壁越しハイライトも廃止し、
+   敵・動物の表示はカメラのマーク（marked）のみに一本化した。
+   Yボタン（buttons[3]）は包帯、LB（buttons[4]）はRBとの同時押しでスプレーモ発動に使う
+   （注射撤廃で空いていた割り当て。Aボタンはプレイ中は無割り当てで、メニュー画面の決定専用）。
+   武器切替は十字キー右（順送り）／左（逆順）と1〜5キーが担う */
+/* ---------------- スプレーモの発動 ----------------
+   発動キー：キーボード Space／パッド RB＋LB同時押し／タッチ EMPボタン。
+   十字キー上はカメラ専用（短押し）に戻した。
+   キーボードの F は調べる／テイクダウン専用のため使わない */
+function fireSupremo(){
+  if (game.state !== 'play' || !player || player.dead || cameraMode) return;
+  if (supremoCd > 0){ showMsg(SUPREMO_NAME + 'は再充填中 ― あと ' + Math.ceil(supremoCd) + ' 秒', 1.2); return; }
+  supremoCd = supremoCdMax();
+  empFx.push({ x: player.x, y: player.y, t: 0 });
+  sfxTone(1500, 90, 0.55, 0.22, 'sawtooth');
+  sfxTone(2300, 1900, 0.16, 0.07, 'square');
+  var hitN = 0;
+  enemies.forEach(function(en){
+    if (!en.alive) return;
+    if (Math.hypot(en.x - player.x, en.y - player.y) <= SUPREMO_RADIUS){
+      en.stunT = SUPREMO_STUN; en.windup = 0;
+      en.goingAlarm = null; en.alarmTouchT = 0;   /* 警報に走っている途中なら足も止まる */
+      hitN++;
     }
-  } else if (!down && yBtnDown){
-    var wasLong = yLongFired;
-    resetYBtn();
-    if (!wasLong){
-      /* Yは注射専用：使える場面だけ回復の注射を使う。
-         使えない場面で押しても何も起きない（武器切替は十字キー左右） */
-      if (player.syrHeal > 0 && player.hp < maxHp()) useHealSyringe();
+  });
+  var alN = 0;
+  alarms.forEach(function(al){
+    if (al.active && Math.hypot(al.x - player.x, al.y - player.y) <= SUPREMO_RADIUS){
+      al.disabledT = SUPREMO_ALARM_OFF; alN++;
     }
-  }
+  });
+  showMsg(SUPREMO_NAME + '発動 ― EMP波動！' +
+    (hitN ? ' 敵 ' + hitN + ' 人を転倒させた' : '') +
+    (alN ? ' 警報を ' + SUPREMO_ALARM_OFF + ' 秒無効化' : '') +
+    (!hitN && !alN ? '（範囲内に敵も警報もなかった）' : ''), 2.2);
 }
-function craftSyringe(kind){
-  var isHunt = kind === 'hunt';
-  var cost = isHunt ? 2 : 1;
-  var have = isHunt ? player.syrHunt : player.syrHeal;
-  if (have >= syrCap()){ showMsg('注射の所持上限だ', 1.2); return; }
-  if (prog.herbs < cost) return;
-  prog.herbs -= cost;
-  if (isHunt) player.syrHunt++; else player.syrHeal++;
-  writeSave();
-  sfxTone(700, 1050, 0.18, 0.11, 'triangle');
-  refreshSyrUI();
-  updateHUDStatic();
-}
-function refreshSyrUI(){
-  /* 注射の所持表示はクラフトパネル側が担う（ポーズ画面の注射クラフト欄は廃止）。
-     数値の出どころは prog.herbs / player.syrHunt / player.syrHeal のみ */
-  var chc = document.getElementById('craftHerbCount');
-  if (chc) chc.textContent = '薬草 ×' + prog.herbs;
-  var csh = document.getElementById('cpSyrHuntCount'), csl = document.getElementById('cpSyrHealCount');
-  if (csh) csh.textContent = player.syrHunt;
-  if (csl) csl.textContent = player.syrHeal;
-  var cph = document.getElementById('cpSyrHuntPips'), cpl = document.getElementById('cpSyrHealPips');
-  if (cph) cph.textContent = pipFor(player.syrHunt);
-  if (cpl) cpl.textContent = pipFor(player.syrHeal);
-  var cbh = document.getElementById('cpSyrHuntBtn'), cbl = document.getElementById('cpSyrHealBtn');
-  if (cbh) cbh.disabled = prog.herbs < 2 || player.syrHunt >= syrCap();
-  if (cbl) cbl.disabled = prog.herbs < 1 || player.syrHeal >= syrCap();
-  /* パネル表示中に、フォーカス中のボタンが作成で無効化されたら「閉じる」へ逃がす */
-  if (typeof game !== 'undefined' && game.state === 'craft' && document.activeElement && document.activeElement.disabled){
-    var cb = document.getElementById('craftCloseBtn');
-    if (cb) setCraftFocus(cb);
+function updateSupremo(dt){
+  if (supremoCd > 0) supremoCd = Math.max(0, supremoCd - dt);
+  for (var i = empFx.length - 1; i >= 0; i--){
+    empFx[i].t += dt;
+    if (empFx[i].t > 0.7) empFx.splice(i, 1);
   }
+  if (alarms) alarms.forEach(function(al){ if (al.disabledT > 0) al.disabledT = Math.max(0, al.disabledT - dt); });
+}
+/* パッド十字キー上：押して離す＝カメラの出し入れ（短押し専用）。
+   スプレーモの発動は RB＋LB 同時押しへ移した（updateBumperPad が担う）。
+   padPrev[12] はこの関数が毎フレーム更新する（padEdge(gp,12) は使わない） */
+var upBtnDown = false;
+function resetUpBtn(){ upBtnDown = false; }
+function updateSupremoPad(gp, dt){
+  if (!gp || game.state !== 'play' || !player || player.dead){ resetUpBtn(); return; }
+  var down = padBtn(gp, 12);
+  padPrev[12] = down;
+  if (!down && upBtnDown) toggleCamera();
+  upBtnDown = down;
+}
+/* パッド LB＋RB：同時押し＝スプレーモ発動、RB単独＝投げる（従来どおり）。
+   「同時押し」を拾うため、RBを押した直後の短い猶予（0.09秒）だけ投げを保留し、
+   その間にLBも押されたらスプレーモに切り替える。LBが来なければ、猶予が切れた
+   時点（押しっぱなしでも）か、RBを離した時点で投げるので、単独の投げはほぼ遅れない。
+   LB単独は無割り当てのまま（RBを押している間のLBも同時押しとして扱う）。
+   padPrev[4]／[5] はこの関数が毎フレーム更新する（padEdge(gp,4/5) は使わない） */
+var bpRbPrev = false, bpLbPrev = false, bpComboUsed = false, bpRbWait = -1;
+function resetBumperPad(){ bpRbPrev = false; bpLbPrev = false; bpComboUsed = false; bpRbWait = -1; }
+function updateBumperPad(gp, dt){
+  if (!gp || game.state !== 'play' || !player || player.dead){ resetBumperPad(); return; }
+  var rb = padBtn(gp, 5), lb = padBtn(gp, 4);
+  padPrev[5] = rb; padPrev[4] = lb;
+  var rbEdge = rb && !bpRbPrev, lbEdge = lb && !bpLbPrev;
+  if (rbEdge && lb){ bpComboUsed = true; bpRbWait = -1; fireSupremo(); }
+  else if (lbEdge && rb && !bpComboUsed){ bpComboUsed = true; bpRbWait = -1; fireSupremo(); }
+  else if (rbEdge){ bpRbWait = 0.09; }
+  if (bpRbWait >= 0 && !bpComboUsed){
+    if (!rb){ bpRbWait = -1; throwSelected(); }
+    else { bpRbWait -= dt; if (bpRbWait < 0) throwSelected(); }
+  }
+  if (!rb && !lb) bpComboUsed = false;
+  bpRbPrev = rb; bpLbPrev = lb;
+}
+function refreshMetaUI(){
+  /* ポーズ画面の進捗表示（カルマ／USBメモリ）とクイックステータスの更新。
+     注射・薬草の撤廃に伴い、旧 refreshSyrUI から残った表示更新はこちらに集約した */
   var ki = document.getElementById('karmaInfo');
   if (ki) ki.innerHTML = 'カルマ Lv：<b>' + prog.karma + ' / 6</b>　' +
     (prog.karma >= 6 ? '（最大 ― 村人みんなの信頼を得ている）' : '次の特典まで：事件をあと1件解決');
@@ -4601,11 +4808,6 @@ function refreshSyrUI(){
   if (pi) pi.textContent = 'USBメモリ：' + posterCount() + ' / ' + POSTER_DEFS.length + ' 個回収した' +
     (posterCount() >= POSTER_DEFS.length ? '（全部回収した！）' : '');
   refreshQuickStatus();
-}
-function pipFor(n){
-  var s = '';
-  for (var i = 0; i < syrCap(); i++) s += i < n ? '●' : '○';
-  return s;
 }
 /* ---------------- 投擲の実行 ---------------- */
 function cycleThrowable(){
@@ -4836,7 +5038,9 @@ function updatePlayer(dt, gp){
   player.fireCd -= dt;
   var fireHeld = cameraMode ? false : (mouseFire || (gp && padBtn(gp, 7)) || touchFlags.fire);
   if (cameraMode) player.bowCharge = -1;
-  if (WEAPONS[player.weapon].id !== 'bow'){
+  if (WEAPONS[player.weapon].id === 'bare'){
+    /* 素手：武器をしまっているので射撃入力は無効（撃てない）。切り替えで武器に戻せば撃てる */
+  } else if (WEAPONS[player.weapon].id !== 'bow'){
     if (fireHeld && player.fireCd <= 0) fireGun();
   } else {
     if (fireHeld){
@@ -4897,7 +5101,7 @@ function currentInteract(){
   if (td) return { kind: 'takedown', ref: td, label: 'テイクダウン', hold: false };
   /* 野犬（野生）は状態・向きを問わずテイクダウン可：襲っている最中でも正面からでも、
      テイクダウン距離に入れば倒せる。皮・XP・肉は通常キルと同じ扱い（実行側で damageBoar 経由）。
-     ジャガー・スイギュウとアミーゴ（kind='amigo'）は対象外 */
+     ジャガー・車とアミーゴ（kind='amigo'）は対象外 */
   var dogTd = null;
   boars.forEach(function(b){
     if (dogTd || !b.alive || b.isAmigo || b.kind !== 'wolf') return;
@@ -4905,27 +5109,22 @@ function currentInteract(){
   });
   if (dogTd) return { kind: 'dogtakedown', ref: dogTd, label: '野犬をテイクダウン', hold: false };
   if (!gameCleared && Math.hypot(TRANSMITTER.x - player.x, TRANSMITTER.y - player.y) < 1.9)
-    return { kind: 'transmitter', ref: TRANSMITTER, label: '送信設備を操作する（長押し） ― 将軍の放送を止める', hold: true };
+    return { kind: 'transmitter', ref: TRANSMITTER, label: '送信設備を操作する（長押し） ― 大統領の放送を止める', hold: true };
   var i, t, dT;
   for (i = 0; i < TOWERS.length; i++){
     t = TOWERS[i];
     dT = Math.hypot(t.x - player.x, t.y - player.y);
-    if (dT < 2.0 && !t.stopped) return { kind: 'tower', ref: t, label: t.name + 'の鐘と拡声設備を止める（長押し）', hold: true };
+    if (dT < 2.0 && !t.stopped) return { kind: 'tower', ref: t, label: t.name + 'を爆破する（長押し）', hold: true };
   }
   for (i = 0; i < alarms.length; i++){
     var al = alarms[i];
-    if (al.active && Math.hypot(al.x - player.x, al.y - player.y) < 1.5)
+    if (al.active && !(al.disabledT > 0) && Math.hypot(al.x - player.x, al.y - player.y) < 1.5)
       return { kind: 'alarm', ref: al, label: '警報装置を無効化', hold: false };
   }
   for (i = 0; i < OUTPOSTS.length; i++){
     var o = OUTPOSTS[i];
     if (liberated[o.id] && o.supply && Math.hypot(o.supply.x - player.x, o.supply.y - player.y) < 1.7)
       return { kind: 'supply', ref: o, label: '補給する（全弾薬・包帯・投擲）', hold: false };
-  }
-  for (i = 0; i < plants.length; i++){
-    var pl = plants[i];
-    if (pl.active && Math.hypot(pl.x - player.x, pl.y - player.y) < 1.5)
-      return { kind: 'plant', ref: pl, label: '薬草を摘む（注射の素材）', hold: false };
   }
   for (i = 0; i < POSTER_DEFS.length; i++){
     var po = POSTER_DEFS[i];
@@ -4941,7 +5140,7 @@ function updateInteract(dt, gp){
   var actEdge = actHeld && !actPrev;
   actPrev = actHeld;
   /* テイクダウン専用入力：パッドはファークライ4と同じR3（右スティック押し込み＝buttons[11]）。
-     X（buttons[2]）は「調べる」専用に分離し、敵のそばで薬草・USBメモリ・警報装置を
+     X（buttons[2]）は「調べる」専用に分離し、敵のそばでUSBメモリ・警報装置を
      調べたいときの誤爆（逆も含む）を防ぐ。キーボードFとタッチボタンは従来通り両方に効く。 */
   var tdHeld = !!keys['KeyF'] || (gp && padBtn(gp, 11)) || touchFlags.act;
   var tdEdge = tdHeld && !tdPrev;
@@ -4980,13 +5179,6 @@ function updateInteract(dt, gp){
     updateHUDStatic();
     sfxTone(660, 880, 0.15, 0.1, 'sine');
     showMsg('補給完了 ― 全武器の弾・包帯・手榴弾・火炎瓶が満タン' + (bonusHide ? '（村人の謝礼：皮+1）' : ''), 1.8);
-  } else if (it.kind === 'plant' && actEdge){
-    it.ref.active = false;
-    it.ref.respawnT = 60;
-    prog.herbs++;
-    writeSave();
-    sfxTone(760, 1120, 0.14, 0.1, 'sine');
-    showMsg('薬草を摘んだ（合計 ' + prog.herbs + '）― クラフト（Start／Esc）で注射にできる', 1.8);
   } else if (it.kind === 'poster' && actEdge){
     postersPeeled[it.ref.id] = true;
     var pc = posterCount();
@@ -5043,28 +5235,47 @@ function canSee(en, distP){
   }
   return losClear(en.x, en.y, player.x, player.y);
 }
-function enemyMoveToward(en, tx, ty, speed, dt){
-  var dx = tx - en.x, dy = ty - en.y, d = Math.hypot(dx, dy);
-  if (d < 0.05) return true;
-  var vx = dx / d, vy = dy / d;
-  if (en.strafeT > 0){
-    en.strafeT -= dt;
-    var px = -vy * en.strafeDir, py = vx * en.strafeDir;
-    moveEntity(en, px * speed * dt, py * speed * dt, 0.3);
-    return false;
-  }
-  var ox = en.x, oy = en.y;
-  moveEntity(en, vx * speed * dt, vy * speed * dt, 0.3);
-  var moved = Math.hypot(en.x - ox, en.y - oy);
-  if (moved < speed * dt * 0.25){
-    en.stuckT += dt;
-    if (en.stuckT > 0.7){
-      en.stuckT = 0; en.strafeT = 0.55; en.strafeDir = Math.random() < 0.5 ? -1 : 1;
+/* Enemy navigation: bounded grid search, cached per enemy. */
+function enemyRoute(en, tx, ty){
+  var sx=Math.floor(en.x), sy=Math.floor(en.y), gx=Math.floor(tx), gy=Math.floor(ty);
+  var start=sy*MW+sx, queue=[start], prev=new Map([[start,-1]]), best=start, score=Infinity;
+  for(var i=0;i<queue.length && i<1400;i++){
+    var k=queue[i], x=k%MW,y=Math.floor(k/MW), h=Math.hypot(x-gx,y-gy);
+    if(h<score){best=k;score=h;} if(h===0) break;
+    for(var d of [[1,0],[-1,0],[0,1],[0,-1]]){
+      var nx=x+d[0],ny=y+d[1],nk=ny*MW+nx;
+      if(nx<0||ny<0||nx>=MW||ny>=MH||prev.has(nk)||pointBlocked(nx+.5,ny+.5,.3)) continue;
+      prev.set(nk,k);queue.push(nk);
     }
-  } else en.stuckT = 0;
-  if (en.x !== ox || en.y !== oy)
-    en.angle = lerpAngle(en.angle, Math.atan2(dy, dx), dt * 5);
-  return d < 0.45;
+  }
+  var path=[]; while(best!==start && prev.has(best)){path.push([best%MW+.5,Math.floor(best/MW)+.5]);best=prev.get(best);}
+  return path.reverse();
+}
+function enemyWalkClear(x,y,tx,ty){
+  var n=Math.max(1,Math.ceil(Math.hypot(tx-x,ty-y)/.3));
+  for(var i=1;i<=n;i++) if(pointBlocked(x+(tx-x)*i/n,y+(ty-y)*i/n,.3)) return false;
+  return true;
+}
+function enemyMoveToward(en, tx, ty, speed, dt){
+  var d=Math.hypot(tx-en.x,ty-en.y);
+  if(d<.45) return true;
+  en.routeCd=(en.routeCd||0)-dt;
+  if(enemyWalkClear(en.x,en.y,tx,ty)){en.route=null;}
+  else {
+    if(en.routeCd<=0 && (!en.route || !en.route.length || Math.hypot(tx-en.routeX,ty-en.routeY)>1.2 || en.stuckT>.4)){
+      en.route=enemyRoute(en,tx,ty);en.routeX=tx;en.routeY=ty;en.routeCd=.65+Math.random()*.35;en.stuckT=0;
+    }
+    if(en.route && en.route.length){
+      while(en.route.length && Math.hypot(en.route[0][0]-en.x,en.route[0][1]-en.y)<.15) en.route.shift();
+      if(en.route.length){tx=en.route[0][0];ty=en.route[0][1];}
+    }
+  }
+  var dx=tx-en.x,dy=ty-en.y,len=Math.hypot(dx,dy);if(len<.001)return false;
+  var step=Math.min(len,speed*dt),ox=en.x,oy=en.y;
+  moveEntity(en,dx/len*step,dy/len*step,.3);
+  if(Math.hypot(en.x-ox,en.y-oy)<step*.25)en.stuckT+=dt;else en.stuckT=0;
+  en.angle=lerpAngle(en.angle,Math.atan2(dy,dx),dt*5);
+  return false;
 }
 function hurtPlayer(dmg){
   if (player.dead || game.state !== 'play') return;
@@ -5134,6 +5345,13 @@ function updateEnemy(en, dt){
     }
     en.holdT = 0;
   }
+  if (en.stunT > 0){
+    /* スプレーモのEMPで転倒中：動けず、撃てない。起き上がっても警戒状態は元のまま */
+    en.stunT -= dt;
+    en.windup = 0;
+    if (en.stunT < 0) en.stunT = 0;
+    return;
+  }
   var distP = Math.hypot(player.x - en.x, player.y - en.y);
   var seen = canSee(en, distP);
   if (seen){
@@ -5143,6 +5361,7 @@ function updateEnemy(en, dt){
     if (!en.alert){
       var rate = distP < 3 ? 90 : distP < 6.5 ? 42 : 22;
       if (player.crouch) rate *= 0.55;
+      if (WEAPONS[player.weapon].id === 'bare') rate *= 0.5; /* 素手：武器を持っていない分怪しまれにくく、発見メーターの溜まりが半分になる（姿が見えていれば溜まり続けて最終的には気づかれる） */
       if (playerInBush() && !player.crouch) rate *= 0.55; /* 草むらに立っていると気づかれにくい（弱い効果） */
       if (en.hunter) rate *= 0.35; /* ハンターは気配が薄く、こちらの発見メーターが上がりにくい */
       if (isEasy()) rate *= 0.55; /* EASY：察知メーターの上昇を遅くする（発見されにくい） */
@@ -5178,7 +5397,7 @@ function updateEnemy(en, dt){
         return;
       }
     }
-    if (en.goingAlarm && en.goingAlarm.active){
+    if (en.goingAlarm && en.goingAlarm.active && !(en.goingAlarm.disabledT > 0)){
       var al = en.goingAlarm;
       if (Math.hypot(al.x - en.x, al.y - en.y) < 1.35){
         en.angle = lerpAngle(en.angle, Math.atan2(al.y - en.y, al.x - en.x), dt * 6);
@@ -5190,10 +5409,18 @@ function updateEnemy(en, dt){
       return;
     }
     en.goingAlarm = null;
-    if (seen || en.loseT < 1.0){
-      var keepDist = en.heavy ? 3.2 : en.hunter ? 5.5 : 3.4;
+    if (seen){
+      var keepDist = en.heavy ? 3.2 : en.hunter ? 5.5 : 4.2 + Math.sin(en.scanPhase)*0.7;
       if (distP > keepDist) enemyMoveToward(en, player.x, player.y, en.heavy ? 1.8 : en.hunter ? 2.4 : 2.15, dt);
-      else en.angle = lerpAngle(en.angle, Math.atan2(player.y - en.y, player.x - en.x), dt * 6);
+      else {
+        en.angle = lerpAngle(en.angle, Math.atan2(player.y - en.y, player.x - en.x), dt * 6);
+        // Short lateral movement between shots, never while aiming or on EASY.
+        if (!isEasy() && !en.heavy && en.fireCd > .55 && distP > 2.5){
+          var side = Math.sin(game.time * .8 + en.scanPhase)>0 ? 1 : -1;
+          var mx = -Math.sin(en.angle)*side*.65*dt, my = Math.cos(en.angle)*side*.65*dt;
+          if(losClear(en.x+mx,en.y+my,player.x,player.y)) moveEntity(en,mx,my,.3);
+        }
+      }
       var range = en.heavy ? 7.5 : en.hunter ? 12.5 : 10.5;
       if (seen && distP < range){
         en.windup += dt;
@@ -5220,6 +5447,7 @@ function updateEnemy(en, dt){
         }
       }
     } else {
+      en.windup = Math.max(0, en.windup - dt * 2);
       var arrived = enemyMoveToward(en, en.targetX, en.targetY, 1.8, dt);
       if (arrived) en.angle += Math.sin(game.time * 1.6 + en.scanPhase) * dt * 1.4;
       if (en.loseT > 7){ en.alert = false; en.awareness = 45; en.state = 'patrol'; en.goingAlarm = null; }
@@ -5251,15 +5479,16 @@ function separateEnemies(){
     var a = enemies[i], b = enemies[j];
     if (!a.alive || !b.alive) continue;
     var dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
-    if (d > 0.01 && d < 0.55){
-      var push = (0.55 - d) / 2;
+    if (d < 0.0001){ dx = Math.cos(i+j); dy = Math.sin(i+j); d = 0.0001; dx *= d; dy *= d; }
+    if (d < 0.65){
+      var push = (0.65 - d) / 2;
       moveEntity(a, -dx / d * push, -dy / d * push, 0.3);
       moveEntity(b, dx / d * push, dy / d * push, 0.3);
     }
   }
 }
 
-/* --- animals（野犬・スイギュウ・ジャガー） --- */
+/* --- animals（野犬・車・ジャガー） --- */
 /* 動物が襲ってよい対象は、プレイヤーと敵兵だけ。
    住民（civilians）・イベントの人物（isPerson）・アミーゴは、どの経路でも対象にしない。
    対象の代入箇所（通常の標的判定／ベイト／噛まれた反撃／ハンターのけしかけ／イベント）は
@@ -5276,7 +5505,7 @@ function animalChargeMsg(b){
      固着しないようにする歯止め（PEAK／TIDEと同仕様） */
   if (b.warnCd > 0) return;
   b.warnCd = 5;
-  showMsg(b.kind === 'yak' ? 'スイギュウが突進してきた！' : b.kind === 'leopard' ? 'ジャガーが襲ってきた！' : '野犬が襲ってきた！', 1.8);
+  showMsg(b.kind === 'yak' ? '車が突っ込んできた！' : b.kind === 'leopard' ? 'ジャガーが襲ってきた！' : '野犬が襲ってきた！', 1.8);
 }
 function isAnimalTarget(t){
   if (!t) return false;
@@ -5297,7 +5526,7 @@ function updateBoar(b, dt){
   if (b.warnCd > 0) b.warnCd -= dt; /* 突進警告のクールダウン（animalChargeMsg） */
   var isYak = b.kind === 'yak', isLeo = b.kind === 'leopard';
   /* ベイト（投げた肉）：近くの動物が集まる。肉食動物（野犬・ジャガー）は、
-     着地点のそばにいる敵を優先して襲う（本家式）。スイギュウは食べに来るだけ */
+     着地点のそばにいる敵を優先して襲う（本家式）。車は寄ってくるだけ */
   if (b.state !== 'charge' && baits.length){
     for (var bi = 0; bi < baits.length; bi++){
       var bt = baits[bi];
@@ -5338,7 +5567,7 @@ function updateBoar(b, dt){
   }
   var quiet = hasSkill('elephant', 4);
   /* 標的判定：野犬・ジャガーは、近くにいる人間を敵味方問わず近いほうから襲う（拠点戦への乱入も含む）。
-     スイギュウは普段大人しく、近づきすぎ／攻撃された時だけ突進する。ただし近くで戦闘中の兵士には驚いて向かう */
+     車は普段止まっていて、近づきすぎ／攻撃された時だけ突っ込んでくる。ただし近くで戦闘中の兵士には向かう */
   var tgt = null, td = 1e9;
   var dp = Math.hypot(player.x - b.x, player.y - b.y);
   if (isYak){
@@ -6064,8 +6293,12 @@ function render(){
     var wallX = side === 0 ? player.y + dist * rdy : player.x + dist * rdx;
     wallX -= Math.floor(wallX);
     var texX = Math.floor(wallX * 256);
-    if (side === 0 && rdx > 0) texX = 255 - texX;
-    if (side === 1 && rdy < 0) texX = 255 - texX;
+    /* テクスチャの左右反転条件：このエンジンのカメラ平面（planeX=-dirY, planeY=dirX）は
+       教科書式レイキャスティングと利き手が逆なので、反転条件も逆にする。
+       以前は教科書どおりの条件だったため全ての壁面でテクスチャが鏡像になり、
+       グラフィティや看板の文字が鏡文字になっていた */
+    if (side === 0 && rdx < 0) texX = 255 - texX;
+    if (side === 1 && rdy > 0) texX = 255 - texX;
     if (tile === 5){
       /* 海：壁として描かず、地平線（H/2）から壁の底辺までを水面として塗る。
          zbuf は実距離 dist のままなので、手前の水面より奥のスプライトは従来どおり隠れる。
@@ -6077,9 +6310,13 @@ function render(){
       ctx.fillRect(x, H / 2, 1, Math.max(1, (wBot - H / 2) * 0.3));
       if (dist < 9){ ctx.fillStyle = 'rgba(245,255,255,.5)'; ctx.fillRect(x, wBot - 2, 1, 2); } /* 波打ち際の泡 */
     } else {
-      /* 壁テクスチャは全域で南国（コロニアル）セット。関所をまたいでも表示は切り替わらず混ざらない */
+      /* 壁テクスチャは全域で南国（コロニアル）セット。関所をまたいでも表示は切り替わらず混ざらない。
+         バリエーションがある壁種は、当たったセルの座標ハッシュで柄を決める（見た目だけ） */
       var texSet = wallTexA1;
-      ctx.drawImage(texSet[tile] || texSet[1], texX, texSrcY, 1, texSrcH, x, y0, 1, lineH);
+      var texImg = texSet[tile] || texSet[1];
+      var varSet = wallVarTex[tile];
+      if (varSet) texImg = varSet[(((mx * 73856093) ^ (my * 19349663)) >>> 0) % varSet.length];
+      ctx.drawImage(texImg, texX, texSrcY, 1, texSrcH, x, y0, 1, lineH);
       if (side === 1){ ctx.fillStyle = 'rgba(10,20,15,.28)'; ctx.fillRect(x, y0, 1, lineH); }
     }
     /* 距離の減衰＋軽い霧：遠い壁ほど暖かい地平線の色に霞ませる */
@@ -6102,24 +6339,30 @@ function render(){
   if (typeof ALL_ENTRANCES !== 'undefined') ALL_ENTRANCES.forEach(function(t){ list.push({ img: sprGate, x: t.x, y: t.y, hS: 0.95, wS: 0.8, low: true }); });
   ices.forEach(function(t){ list.push({ img: sprLagoon, x: t.x, y: t.y, hS: 0.24, wS: 1.6, low: true }); });
   beaches.forEach(function(t){ list.push({ img: sprBeach, x: t.x, y: t.y, hS: 0.22, wS: 1.75, low: true }); });
-  TOWERS.forEach(function(t){ list.push({ img: sprTowerTropic, x: t.x, y: t.y, hS: 2.35, wS: 1.0, dim: t.stopped }); });
+  TOWERS.forEach(function(t){ list.push({ img: t.stopped ? sprAAWreck : sprAASite, x: t.x, y: t.y, hS: 2.35, wS: 1.0 }); });
   list.push({ img: sprTransmitter, x: TRANSMITTER.x, y: TRANSMITTER.y, hS: 1.05, wS: 0.8, dim: gameCleared });
-  alarms.forEach(function(al){ list.push({ img: sprAlarm, x: al.x, y: al.y, hS: 0.8, wS: 0.55, low: true, dim: !al.active }); });
+  alarms.forEach(function(al){ list.push({ img: sprAlarm, x: al.x, y: al.y, hS: 0.8, wS: 0.55, low: true, dim: !al.active || (al.disabledT > 0) }); });
   enemies.forEach(function(en){
     if (en.fled) return;
     if (!en.alive){
       list.push({ img: sprCorpse, x: en.x, y: en.y, hS: 0.3, wS: en.heavy ? 0.92 : 0.72, low: true, ref: en });
       return;
     }
+    if (en.stunT > 0){
+      /* EMPで転倒中：倒れた姿で描く（見た目だけ。生存・警戒状態は変わらない） */
+      list.push({ img: sprCorpse, x: en.x, y: en.y, hS: 0.3, wS: en.heavy ? 0.92 : 0.72, low: true });
+      return;
+    }
     var vw = enemyViewFor(en);
     list.push({ img: vw.img, flip: vw.flip, x: en.x, y: en.y,
                 hS: en.heavy ? 1.02 : 0.95, wS: en.heavy ? 0.92 : 0.72, ref: en });
   });
-  plants.forEach(function(p){
-    if (p.active) list.push({ img: sprPlant, x: p.x, y: p.y, hS: 0.5, wS: 0.55, low: true });
-  });
   POSTER_DEFS.forEach(function(p){
     if (!postersPeeled[p.id]) list.push({ img: sprUsb, x: p.x, y: p.y, hS: 0.68, wS: 0.45, low: true });
+  });
+  /* 薬草（見た目だけの装飾。常時表示で、調べる対象にもならない） */
+  HERB_DECO_DEFS.forEach(function(p){
+    list.push({ img: sprPlant, x: p.x, y: p.y, hS: 0.5, wS: 0.55, low: true });
   });
   baits.forEach(function(bt){
     list.push({ img: sprMeat, x: bt.x, y: bt.y, hS: 0.3, wS: 0.4, low: true });
@@ -6132,7 +6375,7 @@ function render(){
   }
   boars.forEach(function(b){
     var isYak = b.kind === 'yak', isLeo = b.kind === 'leopard';
-    list.push({ img: b.alive ? (isYak ? sprYak : isLeo ? sprLeopard : sprWolf) : (isYak ? sprYakDead : isLeo ? sprLeopardDead : sprWolfDead), x: b.x, y: b.y,
+    list.push({ img: b.alive ? (isYak ? sprCar : isLeo ? sprLeopard : sprWolf) : (isYak ? sprCarDead : isLeo ? sprLeopardDead : sprWolfDead), x: b.x, y: b.y,
                 hS: b.alive ? (isYak ? 0.85 : isLeo ? 0.55 : 0.58) : 0.26, wS: isYak ? 1.1 : isLeo ? 1.05 : 0.95, low: !b.alive, boar: b });
   });
   if (civilians) civilians.forEach(function(c){
@@ -6184,8 +6427,29 @@ function render(){
     ctx.strokeText(txt, s.screen.sx, iy);
     ctx.fillText(txt, s.screen.sx, iy);
   });
-  /* アミーゴの頭上の名前タグは出さない（豆野の指定）。名前はポーズ画面の状態表示・
-     戦果メッセージ・ミニマップの印で引き続き分かる */
+  /* 味方識別：アミーゴの頭上に小さな青い丸＋その下に名前（ダウン中も表示）。
+     壁の向こうにいる時は丸も名前も出ない（zbufで遮蔽判定）。対象はアミーゴのみ */
+  list.forEach(function(s){
+    if (!s.amigoRef || !s.screen) return;
+    var p = s.screen, x = p.sx, y = p.top - 9;
+    if (x < 0 || x >= W || y < 0 || y >= H) return;
+    if (p.depth >= zbuf[Math.floor(x)]) return;
+    ctx.save();
+    ctx.fillStyle = '#39a5ff';
+    ctx.strokeStyle = 'rgba(8,25,48,.9)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    /* 青丸の下に名前を小さく（丸と同じ条件で表示・遮蔽） */
+    ctx.font = '10px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = 'rgba(0,0,0,.65)';
+    ctx.fillStyle = '#eaf6ff';
+    ctx.strokeText(s.amigoRef.name, x, y + 14);
+    ctx.fillText(s.amigoRef.name, x, y + 14);
+    ctx.restore();
+  });
   drawMarkedIcons();
   drawThrowablesFx();
   drawViewmodel();
@@ -6271,11 +6535,12 @@ function drawMarkIconShape(x, y, kind, heavy, occluded){
   ctx.globalAlpha = occluded ? 0.55 : 0.95;
   ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(0,0,0,.75)';
   if (kind === 'yak'){
-    ctx.fillStyle = '#9aa0a8';
-    ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#d8cdb4'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(x - 5, y - 4); ctx.quadraticCurveTo(x - 8, y - 8, x - 4, y - 9); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x + 5, y - 4); ctx.quadraticCurveTo(x + 8, y - 8, x + 4, y - 9); ctx.stroke();
+    /* 車のアイコン：車体＋キャビン＋タイヤ */
+    ctx.fillStyle = '#43a8b8';
+    rrPath(ctx, x - 8, y - 1, 16, 6.5, 3); ctx.fill(); ctx.stroke();
+    rrPath(ctx, x - 4.5, y - 5.5, 9, 5, 2); ctx.fill();
+    ctx.fillStyle = '#232428';
+    ctx.beginPath(); ctx.arc(x - 4.5, y + 5.5, 1.9, 0, 7); ctx.arc(x + 4.5, y + 5.5, 1.9, 0, 7); ctx.fill();
   } else if (kind === 'alarm'){
     ctx.fillStyle = '#ffd23c';
     ctx.beginPath(); ctx.moveTo(x, y - 7); ctx.lineTo(x + 7, y + 5); ctx.lineTo(x - 7, y + 5); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -6306,9 +6571,9 @@ function drawMarkIconShape(x, y, kind, heavy, occluded){
 }
 function drawMarkedIcons(){
   var items = [];
-  var hv = huntT > 0; /* 狩猟の注射が効いている間は全対象をハイライト */
-  enemies.forEach(function(en){ if (en.alive && (en.marked || hv)) items.push({ kind: en.hunter ? 'hunter' : 'enemy', heavy: !!en.heavy, x: en.x, y: en.y, hS: en.heavy ? 1.02 : 0.95 }); });
-  boars.forEach(function(b){ if (b.alive && (b.marked || hv)) items.push({ kind: b.kind, heavy: false, x: b.x, y: b.y, hS: b.kind === 'yak' ? 0.85 : b.kind === 'leopard' ? 0.55 : 0.58 }); });
+  /* ハイライトはカメラでマーク済みの対象のみ（狩猟の注射は撤廃済み） */
+  enemies.forEach(function(en){ if (en.alive && en.marked) items.push({ kind: en.hunter ? 'hunter' : 'enemy', heavy: !!en.heavy, x: en.x, y: en.y, hS: en.heavy ? 1.02 : 0.95 }); });
+  boars.forEach(function(b){ if (b.alive && b.marked) items.push({ kind: b.kind, heavy: false, x: b.x, y: b.y, hS: b.kind === 'yak' ? 0.85 : b.kind === 'leopard' ? 0.55 : 0.58 }); });
   alarms.forEach(function(al){ if (al.active && al.marked) items.push({ kind: 'alarm', heavy: false, x: al.x, y: al.y, hS: 0.8 }); });
   items.forEach(function(it){
     var p = projectToScreen(it.x, it.y);
@@ -6377,6 +6642,20 @@ function drawThrowablesFx(){
     ctx.beginPath(); ctx.arc(p.sx, y, r, 0, 7); ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,.35)';
     ctx.beginPath(); ctx.arc(p.sx - r * 0.3, y - r * 0.3, r * 0.35, 0, 7); ctx.fill();
+    ctx.restore();
+  });
+  empFx.forEach(function(fx){
+    /* EMP波動：地面に沿って広がる青い輪（見た目だけ。画面シェイク・閃光なし） */
+    var p = projectToScreen(fx.x, fx.y);
+    if (!p || p.depth > 30) return;
+    var gy = groundY(p);
+    var k = fx.t / 0.7;
+    ctx.save();
+    ctx.strokeStyle = '#7fe8ff'; ctx.lineWidth = 2.5;
+    ctx.globalAlpha = (1 - k) * 0.85;
+    ctx.beginPath(); ctx.ellipse(p.sx, gy - p.size * 0.06, Math.max(1, p.size * SUPREMO_RADIUS * k), Math.max(0.5, p.size * SUPREMO_RADIUS * k * 0.3), 0, 0, 7); ctx.stroke();
+    ctx.globalAlpha = (1 - k) * 0.45;
+    ctx.beginPath(); ctx.ellipse(p.sx, gy - p.size * 0.06, Math.max(1, p.size * SUPREMO_RADIUS * k * 0.66), Math.max(0.5, p.size * SUPREMO_RADIUS * k * 0.2), 0, 0, 7); ctx.stroke();
     ctx.restore();
   });
   explosionFx.forEach(function(fx){
@@ -6550,7 +6829,11 @@ function drawMapOn(g, S, full){
     else g.fillStyle = '#7d9a4e';
     g.fillRect(x * cw, y * chh, Math.ceil(cw), Math.ceil(chh));
     var sc = spriteCells[x + ',' + y];
-    if (sc === 'tower'){ g.fillStyle = '#ffd23c'; g.fillRect(x * cw + 1, y * chh + 1, cw - 2, chh - 2); }
+    if (sc === 'tower'){   /* 対空砲サイト：黄色いセル＋レーダーの点と輪 */
+      g.fillStyle = '#ffd23c'; g.fillRect(x * cw + 1, y * chh + 1, cw - 2, chh - 2);
+      g.fillStyle = '#7a5410'; g.beginPath(); g.arc(x * cw + cw / 2, y * chh + chh / 2, Math.max(0.9, cw * 0.13), 0, 7); g.fill();
+      g.strokeStyle = '#7a5410'; g.lineWidth = 1; g.beginPath(); g.arc(x * cw + cw / 2, y * chh + chh / 2, Math.max(1.6, cw * 0.3), 0, 7); g.stroke();
+    }
     if (sc === 'tree'){ g.fillStyle = '#57b84e'; g.beginPath(); g.arc(x * cw + cw / 2, y * chh + chh / 2, cw * 0.32, 0, 7); g.fill(); }
   }
   ices.forEach(function(ic){
@@ -6602,7 +6885,7 @@ function drawMapOn(g, S, full){
     });
   }
   alarms.forEach(function(al){
-    if (!al.active) return;
+    if (!al.active || al.disabledT > 0) return;
     if (!full && !cellRevealed(al.cx, al.cy) && !al.marked) return;
     g.fillStyle = '#ff5a3c';
     g.fillRect(al.cx * cw + 1, al.cy * chh + 1, cw - 2, chh - 2);
@@ -6614,7 +6897,7 @@ function drawMapOn(g, S, full){
   enemies.forEach(function(en){
     if (!en.alive) return;
     var d = Math.hypot(en.x - player.x, en.y - player.y);
-    if (full ? (en.alert || en.marked) : (d < 6.5 || en.alert || en.marked || huntT > 0)){
+    if (full ? (en.alert || en.marked) : (d < 6.5 || en.alert || en.marked)){
       g.fillStyle = en.heavy ? '#ff7a1a' : en.hunter ? '#c99aff' : en.alert ? '#ff3b26' : '#e88a7a';
       g.beginPath(); g.arc(en.x * cw, en.y * chh, Math.max(2, cw * 0.36), 0, 7); g.fill();
       if (en.marked){
@@ -6627,7 +6910,7 @@ function drawMapOn(g, S, full){
     if (!b.alive) return;
     var d = Math.hypot(b.x - player.x, b.y - player.y);
     if (d < 6.5 || b.marked){
-      g.fillStyle = b.kind === 'yak' ? '#9aa0a8' : b.kind === 'leopard' ? '#e0aa3e' : '#c49a68';
+      g.fillStyle = b.kind === 'yak' ? '#43a8b8' : b.kind === 'leopard' ? '#e0aa3e' : '#c49a68';
       g.beginPath(); g.arc(b.x * cw, b.y * chh, Math.max(1.8, cw * 0.3), 0, 7); g.fill();
       if (b.marked){
         g.strokeStyle = '#ffe9a8'; g.lineWidth = 1.6;
@@ -6784,8 +7067,7 @@ function updateHUD(){
   hpWrapEl.classList.toggle('low', player.hp < maxHp() * 0.35);
   document.getElementById('hpText').firstChild.textContent = '体力 ' + Math.ceil(Math.max(0, player.hp)) + ' / ' + maxHp();
   var sh = document.getElementById('skillHud');
-  if (sh) sh.textContent = 'XP ' + prog.xp + ' / ' + xpForNext() + '　スキルポイント ' + prog.sp + '　カルマ Lv' + prog.karma +
-    (huntT > 0 ? '　狩猟の注射 あと' + Math.ceil(huntT) + '秒' : '');
+  if (sh) sh.textContent = 'XP ' + prog.xp + ' / ' + xpForNext() + '　スキルポイント ' + prog.sp + '　カルマ Lv' + prog.karma;
   document.getElementById('crouchTag').style.display = player.crouch ? 'inline-block' : 'none';
   var hideEl = document.getElementById('hideTag');
   if (hideEl){
@@ -6793,8 +7075,14 @@ function updateHUD(){
     hideEl.style.display = inBushNow ? 'inline-block' : 'none';
     if (inBushNow) hideEl.textContent = player.crouch ? '隠れている（草むら）' : '草むらの中（しゃがむと隠れる）';
   }
-  resLineEl.textContent = '皮 ×' + prog.hides + '　包帯 ×' + player.medkits + ' / ' + medCap() +
-    '　注射 狩' + player.syrHunt + '・回' + player.syrHeal + '　薬草 ×' + prog.herbs;
+  resLineEl.textContent = '皮 ×' + prog.hides + '　包帯 ×' + player.medkits + ' / ' + medCap();
+  var spEl = document.getElementById('supremoHud');
+  if (spEl){
+    var spTxt = supremoCd > 0
+      ? SUPREMO_NAME + '：再充填中 あと ' + Math.ceil(supremoCd) + ' 秒'
+      : SUPREMO_NAME + '：使用可能（Space／RB＋LB同時押し）';
+    if (spEl.dataset.v !== spTxt){ spEl.dataset.v = spTxt; spEl.textContent = spTxt; }
+  }
   var thEl = document.getElementById('throwHud');
   if (thEl){
     var thTxt = '投擲：' + THROW_DEFS[throwSel].name + ' ' + throwCountText();
@@ -6824,7 +7112,7 @@ function updateHUD(){
   detectTextEl.textContent = anyAlert ? '発見！' : anyWarn ? '警戒…' : '未発見';
   var libN = OUTPOSTS.filter(function(o){ return liberated[o.id]; }).length;
   var towN = TOWERS.filter(function(t){ return t.stopped; }).length;
-  mapLabelEl.textContent = '拠点 ' + libN + '/' + OUTPOSTS.length + ' ・ 鐘の塔 ' + towN + '/' + TOWERS.length;
+  mapLabelEl.textContent = '拠点 ' + libN + '/' + OUTPOSTS.length + ' ・ 対空砲サイト ' + towN + '/' + TOWERS.length;
   var gateOpen = gateIsOpen();
   var next = null, nd = 1e9;
   OUTPOSTS.forEach(function(o){
@@ -6836,10 +7124,10 @@ function updateHUD(){
   var evLine = activeEvent ? '<br><span style="color:#e3b3ff;">事件：' + activeEvent.label + '（紫の印へ）</span>' : '';
   var gateLine = gateOpen ? '' : '<br>北の関所：閉（要塞を解放すると開く）';
   var obj = gameCleared
-    ? '<b>島は解放された</b> ― 将軍の放送は止んだ。自由に探索を続けられる' + evLine
+    ? '<b>島は解放された</b> ― 大統領の放送は止んだ。自由に探索を続けられる' + evLine
     : libN >= OUTPOSTS.length
-    ? '<b>最終目標</b>：エリア2最奥の放送本部へ ― 最奥の放送室で送信設備を操作し、将軍の放送を止めよ' + evLine
-    : '<b>目標</b>：拠点 ' + libN + '/' + OUTPOSTS.length + ' 解放 ・ 鐘の塔 ' + towN + '/' + TOWERS.length + ' 停止<br>次の拠点：' + (next ? next.name : '―') + gateLine + evLine;
+    ? '<b>最終目標</b>：エリア2最奥の放送本部へ ― 最奥の放送室で送信設備を操作し、大統領の放送を止めよ' + evLine
+    : '<b>目標</b>：拠点 ' + libN + '/' + OUTPOSTS.length + ' 解放 ・ 対空砲サイト ' + towN + '/' + TOWERS.length + ' 破壊<br>次の拠点：' + (next ? next.name : '―') + gateLine + evLine;
   if (obj !== lastObjText){ lastObjText = obj; objEl.innerHTML = obj; }
   dmgVeilEl.style.opacity = dmgFlash > 0 ? Math.min(0.95, dmgFlash) : 0;
 }
@@ -6882,15 +7170,23 @@ function openPause(){
   var wi = document.getElementById('weaponInfo');
   if (wi && player){
     var capsW = ammoCaps();
-    wi.innerHTML = WEAPONS.map(function(w){
+    var linesW = [];
+    WEAPONS.forEach(function(w, i){
+      if (w.retired) return;
+      var sel = player.weapon === i ? '▶ <b>選択中</b>　' : '';
+      if (w.bare){
+        linesW.push(sel + '<b>素手</b>：武器をしまっている（撃てないが、敵に気づかれにくい）');
+        return;
+      }
       var own = prog.owned[w.id];
-      var note = w.id === 'shotgun' ? '（要塞解放で入手）' : w.id === 'sniper' ? '（エリア2の最初の鐘の塔で入手）' : '';
-      return '<b>' + w.name + '</b>：' + (own ? '所持（' + w.ammoLabel + ' ' + player[w.ammoKey] + '/' + capsW[w.capKey] + '）' : '未入手' + note);
-    }).join('<br>');
+      var note = w.id === 'shotgun' ? '（ラ・フォルタレサ解放で入手）' : w.id === 'sniper' ? '（エリア2の最初の対空砲サイトで入手）' : '';
+      linesW.push(sel + '<b>' + w.name + '</b>：' + (own ? '所持（' + w.ammoLabel + ' ' + player[w.ammoKey] + '/' + capsW[w.capKey] + '）' : '未入手' + note));
+    });
+    wi.innerHTML = linesW.join('<br>') + '<br><b>' + SUPREMO_NAME + '</b>：常時携帯の特殊装備（EMP波動 ― Space／RB＋LB同時押し／タッチのEMPボタンで発動。再使用まで ' + supremoCdMax() + ' 秒）';
   }
   refreshCraftUI();
   refreshSkillUI();
-  refreshSyrUI();
+  refreshMetaUI();
   refreshAmigoUI();
   showOnly(pauseEl);
   var jb = document.getElementById('jumpSkillBtn');
@@ -6922,7 +7218,7 @@ function bigMapMarks(){
   TOWERS.forEach(function(t){
     marks.push({
       key: 'tower:' + t.id, kind: 'tower', x: t.x, y: t.y, name: t.name,
-      sub: t.stopped ? '停止済み' : '稼働中',
+      sub: t.stopped ? '破壊済み' : '稼働中',
       color: t.stopped ? '#57b8a2' : '#f2b63c'
     });
   });
@@ -6986,7 +7282,7 @@ function drawBigMap(){
       g.fillStyle = '#20291f';
       g.fillRect(x - 1.1, y - 13, 2.2, 17);
     } else if (m.kind === 'tower'){
-      /* 鐘の塔：屋根＋鐘の形。拠点と重なる塔は少しずらして描き、本当の位置に点を残す */
+      /* 対空砲サイト：レーダーの皿＋マスト＋砲の台座の形。拠点と重なるサイトは少しずらして描き、本当の位置に点を残す */
       var ox = x, oy = y;
       if (m.key === 'tower:T1'){ ox += 9; oy -= 8; }
       if (m.key === 'tower:T2'){ ox += 9; oy -= 8; }
@@ -6994,11 +7290,17 @@ function drawBigMap(){
       g.beginPath(); g.arc(x, y, 2, 0, 7); g.fill();
       g.fillStyle = m.color;
       g.strokeStyle = 'rgba(12,18,14,.85)'; g.lineWidth = 1.6;
+      /* レーダーの皿（上に開いた弧） */
+      g.beginPath(); g.arc(ox, oy - 8, 6.4, Math.PI * 1.08, Math.PI * 1.92); g.closePath(); g.fill(); g.stroke();
+      g.fillRect(ox - 1, oy - 8, 2, 5);   /* マスト */
+      /* 対空砲の砲身2本（V字に上向き） */
       g.beginPath();
-      g.moveTo(ox - 8, oy - 4); g.lineTo(ox, oy - 13); g.lineTo(ox + 8, oy - 4);
+      g.moveTo(ox - 2.4, oy + 3); g.lineTo(ox - 5.4, oy - 4.5);
+      g.moveTo(ox + 2.4, oy + 3); g.lineTo(ox + 5.4, oy - 4.5);
+      g.stroke();
+      g.beginPath();   /* 台座 */
+      g.moveTo(ox - 7, oy + 7); g.lineTo(ox - 4.6, oy + 2.6); g.lineTo(ox + 4.6, oy + 2.6); g.lineTo(ox + 7, oy + 7);
       g.closePath(); g.fill(); g.stroke();
-      g.beginPath(); g.arc(ox, oy + 1, 5.2, Math.PI * 0.95, Math.PI * 2.05); g.lineTo(ox + 3.4, oy + 6); g.lineTo(ox - 3.4, oy + 6); g.closePath(); g.fill(); g.stroke();
-      g.fillRect(ox - 1, oy + 6, 2, 3);
     } else if (m.kind === 'event'){
       /* 事件（カルマイベント）：紫の菱形＋！（ミニマップと同じ印を大きく） */
       var er2 = 11;
@@ -7274,7 +7576,7 @@ document.getElementById('bigMapCloseBtn').addEventListener('click', function(){ 
    落ちていた。復帰処理（preservePauseFocus）は「ポーズ画面全体の中での順番」
    で戻す方式だったので、取得済みになって無効化された分だけ順番がずれ、
    特にスキルポイントが0になると他系統のボタンも無効化されて一覧が縮み、
-   復帰先が注射やクラフトのボタンなど無関係な項目になっていた（＝次のスキルに
+   復帰先がクラフトのボタンなど無関係な項目になっていた（＝次のスキルに
    フォーカスが移らない）。クリック時点でフォーカスが有効項目に無い場合は
    復帰自体が走らず、十字キー移動が画面先頭からやり直しになっていた。
    この画面では、取得が成功したら「同じ系統の次の段（取得可能なら）→
@@ -7449,27 +7751,44 @@ skillEl.addEventListener('focusin', function(e){
   for (var i = 0; i < all.length; i++) if (all[i] !== t) all[i].classList.remove('padFocus');
   t.classList.add('padFocus');
 });
-/* ---------------- クラフトパネル（注射作成専用） ----------------
-   CARRY YOUのクラフト画面と同じ形：プレイ中に専用ボタンで開き、
-   開いている間は game.state = 'craft' にしてワールド更新を止める。
-   パッド：Start（buttons[9]）で開閉。Back（View, buttons[8]）はポーズ画面。
-   回復の注射はY短押し／キーボード R が担い、L3（buttons[10]）はダッシュ。
-   キーボード：CARRY YOUの相当キーは C だが、FAR ISLEでは C がカメラで
-   使用中のため、開閉は Esc に割り当てた（Tab はポーズ画面）。
-   注射作成はこのパネルが唯一の導線で、作成は craftSyringe() が担う。 */
-function openCraftPanel(){
-  if (game.state !== 'play' || !player || player.dead) return;
+/* ---------------- クラフトパネル（装備拡張） ----------------
+   プレイ中に専用ボタンで開き、開いている間は game.state = 'craft' にして
+   ワールド更新を止める。中身は皮で作る装備拡張のみ（弾薬ポーチ＆矢筒／救急ポーチ）で、
+   作成処理はポーズ画面のクラフト欄と共通の doCraft() が担う。
+   開き方は2通り：
+   ・プレイ中：パッド Start（buttons[9]）／キーボード Esc（従来どおりの直通）。
+     閉じるとプレイに戻る。
+   ・ポーズ画面の「クラフト」ボタン（jumpCraftBtn）：openCraftPanel(true) で開き、
+     閉じるとポーズ画面に戻る（craftFromPause で行き先を覚える）。
+   Back（View, buttons[8]）はポーズ画面。キーボードの C はカメラで使用中のため、
+   プレイ中の開閉は Esc（Tab はポーズ画面）。 */
+var craftFromPause = false;
+function openCraftPanel(fromPause){
+  if (fromPause){
+    if (game.state !== 'pause') return;
+  } else if (game.state !== 'play' || !player || player.dead) return;
+  craftFromPause = !!fromPause;
   game.state = 'craft';
   if (document.pointerLockElement) document.exitPointerLock();
   mouseFire = false;
-  refreshSyrUI();
+  refreshCraftUI();
   showOnly(craftEl);
-  var bh = document.getElementById('cpSyrHuntBtn'), bl = document.getElementById('cpSyrHealBtn');
+  var ab = document.getElementById('cpAmmoBtn'), mb = document.getElementById('cpMedBtn');
   var cb = document.getElementById('craftCloseBtn');
-  setCraftFocus(bh && !bh.disabled ? bh : (bl && !bl.disabled ? bl : cb));
+  setCraftFocus(ab && !ab.disabled ? ab : (mb && !mb.disabled ? mb : cb));
 }
 function closeCraftPanel(){
   if (game.state !== 'craft') return;
+  if (craftFromPause){
+    craftFromPause = false;
+    /* ポーズ画面に戻る（openPause は state='play' のときだけ通るので、
+       一瞬だけ play に戻してから開き直す。スキル画面・マップと同じ作法） */
+    game.state = 'play';
+    openPause();
+    var jb = document.getElementById('jumpCraftBtn');
+    if (jb) setPauseFocus(jb);
+    return;
+  }
   game.state = 'play';
   showOnly(null);
 }
@@ -7518,11 +7837,11 @@ function updateCraftPadNav(gp, now){
     else setCraftFocus(list[0]);
   }
 }
-/* ポーズ画面先頭のクイックメニュー：残ポイント・素材・注射の所持をひと目で出す */
+/* ポーズ画面先頭のクイックメニュー：残ポイント・素材・包帯の所持をひと目で出す */
 function refreshQuickStatus(){
   var q = document.getElementById('quickStatus');
   if (!q) return;
-  q.innerHTML = 'スキルポイント：<b>' + prog.sp + '</b>（XP ' + prog.xp + ' / ' + xpForNext() + '）　薬草：<b>×' + prog.herbs + '</b>　注射：狩猟 <b>' + (player ? player.syrHunt : 0) + '</b> 本・回復 <b>' + (player ? player.syrHeal : 0) + '</b> 本　皮：<b>×' + prog.hides + '</b>';
+  q.innerHTML = 'スキルポイント：<b>' + prog.sp + '</b>（XP ' + prog.xp + ' / ' + xpForNext() + '）　皮：<b>×' + prog.hides + '</b>　包帯：<b>' + (player ? player.medkits : 0) + ' / ' + medCap() + '</b>';
   var as = document.getElementById('amigoStatus');
   if (as){
     as.innerHTML = amigo
@@ -7643,7 +7962,7 @@ function movePauseFocusLinear(dir){
   setPauseFocus(list[next]);
 }
 /* ポーズ画面で、押したボタン自身が再描画で作り直されたり（スキル一覧）、
-   押した結果として無効化されたり（アミーゴ交代・注射／装備クラフト）しても、
+   押した結果として無効化されたり（アミーゴ交代・装備クラフト）しても、
    フォーカス（カーソル）が画面先頭へ飛ばないようにする。
    操作前にフォーカス位置（有効な項目の中での順番）を覚えておき、操作後に
    フォーカスが有効な項目に残っていなければ、同じ順番の項目へ戻す。 */
@@ -7668,6 +7987,8 @@ function cycleSelect(sel, dir){
 }
 function updatePausePadNav(gp, now){
   padEdge(gp, 9); /* Start（クラフト側）はポーズ中は消費だけして何もしない（閉じた直後の暴発防止） */
+  padEdge(gp, 3); /* Y（包帯）・LB／RBもポーズ中は消費だけして、プレイ復帰直後の暴発を防ぐ */
+  padEdge(gp, 4); padEdge(gp, 5);
   var list = pauseFocusables();
   if (!list.length) return;
   var active = document.activeElement;
@@ -7747,8 +8068,8 @@ function refreshCraftUI(){
   document.getElementById('medPips').textContent = pips(prog.craftMed);
   var caps = ammoCaps();
   document.getElementById('ammoDesc').textContent =
-    '現在：ピストル ' + caps.pis + '／AR ' + caps.ar + '／シェル ' + caps.sg + '／スナイパー ' + caps.sn + '／矢 ' + caps.arw + ' 上限' +
-    (prog.craftAmmo < 2 ? '　→ 次：ピストル ' + AMMO_CAPS[prog.craftAmmo + 1].pis + '／AR ' + AMMO_CAPS[prog.craftAmmo + 1].ar + '／シェル ' + AMMO_CAPS[prog.craftAmmo + 1].sg + '／スナイパー ' + AMMO_CAPS[prog.craftAmmo + 1].sn + '／矢 ' + AMMO_CAPS[prog.craftAmmo + 1].arw : '　（最大）');
+    '現在：ピストル ' + caps.pis + '／AR ' + caps.ar + '／シェル ' + caps.sg + '／スナイパー ' + caps.sn + ' 上限' +
+    (prog.craftAmmo < 2 ? '　→ 次：ピストル ' + AMMO_CAPS[prog.craftAmmo + 1].pis + '／AR ' + AMMO_CAPS[prog.craftAmmo + 1].ar + '／シェル ' + AMMO_CAPS[prog.craftAmmo + 1].sg + '／スナイパー ' + AMMO_CAPS[prog.craftAmmo + 1].sn : '　（最大）');
   document.getElementById('medDesc').textContent =
     '現在：包帯 ' + medCap() + ' 個まで' +
     (prog.craftMed < 2 ? '　→ 次：包帯 ' + MED_CAPS[prog.craftMed + 1] + ' 個まで' : '　（最大）');
@@ -7762,6 +8083,23 @@ function refreshCraftUI(){
   else {
     mb.textContent = '拡張する（皮 ' + craftCostFor(prog.craftMed) + '）';
     mb.disabled = prog.hides < craftCostFor(prog.craftMed);
+  }
+  /* クラフト画面（Start／Esc・ポーズの「クラフト」ボタンで開く側）も同じ内容に同期する */
+  var cpH = document.getElementById('cpHides');
+  if (cpH) cpH.textContent = '皮 ×' + prog.hides;
+  var cpAP = document.getElementById('cpAmmoPips'), cpMP = document.getElementById('cpMedPips');
+  if (cpAP) cpAP.textContent = pips(prog.craftAmmo);
+  if (cpMP) cpMP.textContent = pips(prog.craftMed);
+  var cpAD = document.getElementById('cpAmmoDesc'), cpMD = document.getElementById('cpMedDesc');
+  if (cpAD) cpAD.textContent = document.getElementById('ammoDesc').textContent;
+  if (cpMD) cpMD.textContent = document.getElementById('medDesc').textContent;
+  var cab = document.getElementById('cpAmmoBtn'), cmb = document.getElementById('cpMedBtn');
+  if (cab){ cab.textContent = ab.textContent; cab.disabled = ab.disabled; }
+  if (cmb){ cmb.textContent = mb.textContent; cmb.disabled = mb.disabled; }
+  /* クラフト画面表示中に、フォーカス中のボタンが拡張で無効化されたら「閉じる」へ逃がす */
+  if (typeof game !== 'undefined' && game.state === 'craft' && document.activeElement && document.activeElement.disabled){
+    var ccb = document.getElementById('craftCloseBtn');
+    if (ccb) setCraftFocus(ccb);
   }
   refreshQuickStatus();
 }
@@ -7882,19 +8220,19 @@ function showResult(mode){
   if (mode === 'all'){
     title.textContent = 'エリア1制覇';
     big.textContent = 'エリア1 全拠点解放';
-    story.textContent = '山道の関所・山の村・岩山の砦、そして要塞はレジスタンスの手に戻った。要塞の武器庫でショットガンを手に入れ、北の関所も開いた。次は海と緑のエリア2（島の北部）だ。鐘の塔が残っていれば止めて、将軍の声を消そう。';
+    story.textContent = '関所プエルト・セコ・ビジャ・モンテ・ロカ・フォルテ、そしてラ・フォルタレサはレジスタンスの手に戻った。ラ・フォルタレサの武器庫でショットガン「ラ・エスコバ」を手に入れ、北の関所も開いた。次は海と緑のエリア2（島の北部）だ。対空砲サイトが残っていれば破壊して、島の空を取り戻そう。';
     exploreBtn.textContent = '探索を続ける（エリア2へ）';
     exploreBtn.onclick = function(){ game.state = 'play'; showOnly(null); };
   } else if (mode === 'all2'){
     title.textContent = 'エリア2制覇';
     big.textContent = '全拠点解放';
-    story.textContent = '海辺の村・鉱山・岬の教会・ラグーンの関所、そして放送本部の前哨まで、島の北部も解放された。放送本部の警備も手薄になっているはずだ。残るはエリア2最奥の本拠地「放送本部」――最奥の放送室で送信設備を止めれば、将軍の支配は終わる。';
+    story.textContent = 'プエブロ・デル・マール・ミナ・ドゥラ・イグレシア・デル・カボ・関所プエルト・ラグーナ、そして放送本部の前哨まで、島の北部も解放された。放送本部の警備も手薄になっているはずだ。残るはエリア2最奥の本拠地「放送本部」――最奥の放送室で送信設備を止めれば、大統領の支配は終わる。';
     exploreBtn.textContent = '島の探索を続ける';
     exploreBtn.onclick = function(){ game.state = 'play'; showOnly(null); };
   } else if (mode === 'clear'){
     title.textContent = '作戦完了';
     big.textContent = '島は解放された';
-    story.textContent = '将軍の放送は止み、島に静けさが戻った。鐘の塔はもう何も告げず、拠点の明かりは人々のものになった。独裁者の支配は終わり、島の暮らしが少しずつ元に戻っていくだろう。――作戦は完了したが、島の探索はこのまま続けられる。';
+    story.textContent = '大統領の放送は止み、島に静けさが戻った。対空砲サイトはもう空を睨まず、拠点の明かりは人々のものになった。エル・プレシデンテの支配は終わり、島の暮らしが少しずつ元に戻っていくだろう。――作戦は完了したが、島の探索はこのまま続けられる。';
     exploreBtn.textContent = '島の探索を続ける（フリーローム）';
     exploreBtn.onclick = function(){ game.state = 'play'; showOnly(null); };
   } else {
@@ -7960,15 +8298,15 @@ document.getElementById('amigoChicoBtn').addEventListener('click', function(){ p
 document.getElementById('amigoCaimanBtn').addEventListener('click', function(){ preservePauseFocus(function(){ switchAmigo('caiman'); }); });
 document.getElementById('amigoGayoBtn').addEventListener('click', function(){ preservePauseFocus(function(){ switchAmigo('gayo'); }); });
 document.getElementById('amigoNoneBtn').addEventListener('click', function(){ preservePauseFocus(function(){ switchAmigo('none'); }); });
-/* クラフトパネル側も同じ craftSyringe() を使う（作成処理は共通） */
-document.getElementById('cpSyrHuntBtn').addEventListener('click', function(){ craftSyringe('hunt'); });
-document.getElementById('cpSyrHealBtn').addEventListener('click', function(){ craftSyringe('heal'); });
+/* クラフト画面側もポーズ画面と同じ doCraft() を使う（拡張処理は共通） */
+document.getElementById('cpAmmoBtn').addEventListener('click', function(){ doCraft('ammo'); });
+document.getElementById('cpMedBtn').addEventListener('click', function(){ doCraft('med'); });
 document.getElementById('craftCloseBtn').addEventListener('click', function(){ closeCraftPanel(); });
 document.getElementById('jumpSkillBtn').addEventListener('click', function(){ openSkillScreen(); });
 document.getElementById('skillBackBtn').addEventListener('click', function(){ closeSkillScreen(); });
 document.getElementById('jumpCraftBtn').addEventListener('click', function(){
-  var ab = document.getElementById('craftAmmoBtn'), mb = document.getElementById('craftMedBtn');
-  jumpToSection('secCraft', !ab.disabled ? ab : mb);
+  /* ポーズ画面の「クラフト」ボタン：クラフト画面（装備拡張）を開く。閉じるとポーズに戻る */
+  openCraftPanel(true);
 });
 document.getElementById('jumpAmigoBtn').addEventListener('click', function(){
   var b = document.getElementById('amigoSolBtn');
@@ -8110,12 +8448,12 @@ function loop(now){
     game.time += dt;
     if (gp){
       padAim = cameraMode ? false : padBtn(gp, 6);
-      var camEdgePad = padEdge(gp, 12);
       var rtEdgePad = padEdge(gp, 7);
       var ltEdgePad = padEdge(gp, 6);
       if (padEdge(gp, 8)){ openPause(); }
       else {
-        if (camEdgePad) toggleCamera();
+        updateSupremoPad(gp, dt); /* 十字キー上：短押し＝カメラ */
+        updateBumperPad(gp, dt);  /* LB＋RB：同時押し＝スプレーモ／RB単独＝投げる */
         if (cameraMode){
           if (rtEdgePad) zoomIn();
           if (ltEdgePad) zoomOut();
@@ -8128,13 +8466,11 @@ function loop(now){
           if (dRight) cycleWeapon(1);
           if (dLeft) cycleWeapon(-1);
         }
-        updateYSyringe(gp, dt); /* Y（buttons[3]）：注射専用。短押し＝回復の注射／長押し＝狩猟の注射。武器切替は十字キー右／左が担う */
         if (padEdge(gp, 1)){ player.crouch = !player.crouch; }
-        if (padEdge(gp, 0)) useMedkit();
+        if (padEdge(gp, 3)) useMedkit();       /* Y：包帯で回復（唯一の回復手段。Aはメニューの決定専用に戻した） */
         if (padEdge(gp, 13)) cycleThrowable(); /* 十字キー下：投擲物の選択 */
-        if (padEdge(gp, 5)) throwSelected();   /* RB：投げる */
-        if (padEdge(gp, 4)) useHuntSyringe();  /* LB：狩猟の注射 */
-        if (padEdge(gp, 10)){ player.sprint = !player.sprint; } /* L3：ダッシュ切替（トグル式。もう一度押すか、スティックを戻すと解除。回復の注射はY短押し／Rキーが担う） */
+        /* RB（投げる）は updateBumperPad が担当（LBとの同時押し＝スプレーモと共用） */
+        if (padEdge(gp, 10)){ player.sprint = !player.sprint; } /* L3：ダッシュ切替（トグル式。もう一度押すか、スティックを戻すと解除） */
         if (padEdge(gp, 9)) openCraftPanel();  /* Start：クラフトパネルを開く（Back（View）はポーズ画面） */
         if (game.state === 'play') updatePlayer(dt, gp);
       }
@@ -8150,6 +8486,7 @@ function loop(now){
       updateAmigo(dt);
       updateInteract(dt, gp);
       updateCameraMarking(dt);
+      updateSupremo(dt);
       updateThrowables(dt);
       updateEvents(dt);
       markRevealed();
